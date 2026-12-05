@@ -1,0 +1,89 @@
+/* Sección «Tests»: listas de temas y la página de práctica. Usa los colores de estilo.css. */
+
+.t-subescalas{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:.75rem}
+.t-subescalas li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.75rem 1rem}
+.t-subescalas h3{font-size:1.6rem}
+.t-subescalas h3 a{text-decoration:none;color:var(--tinta)}
+.t-subescalas h3 a:hover{color:var(--teja)}
+.t-subescalas p{margin:.3rem 0 0;color:var(--gris);font-size:.95rem}
+
+.t-reglas{background:var(--papel);border:1px solid var(--linea);padding:.25rem 1rem .5rem;margin:1.5rem 0}
+.t-reglas h2{font-size:1.7rem;margin-top:.6rem}
+.t-nota{color:var(--gris);font-size:.9rem;line-height:1.5}
+.t-descargas{padding-left:1.2rem}
+.t-descargas li{margin:.35rem 0}
+.t-descargas small{color:var(--gris);white-space:nowrap}
+.t-migas{margin:0 0 .25rem;font-size:.95rem}
+.t-saltos{font-size:.95rem}
+
+.t-parte{margin-top:1.5rem}
+.t-temas{list-style:none;margin:.5rem 0 0;padding:0;border-top:1px solid var(--linea)}
+.t-temas li{display:grid;grid-template-columns:2.2rem 1fr;gap:.1rem .6rem;padding:.55rem 0;border-bottom:1px solid var(--linea)}
+.t-n{font-family:var(--titular);font-size:1.35rem;line-height:1.1;color:var(--teja)}
+.t-tit{line-height:1.4}
+.t-acc{grid-column:2;font-size:.95rem;white-space:nowrap}
+.t-acc small{color:var(--gris)}
+
+/* práctica */
+.test{margin:.5rem 0 2rem}
+.test [hidden]{display:none!important}
+.t-cab h1{font-size:1.75rem;margin:.1rem 0 .5rem}
+.t-ruta{margin:0;color:var(--gris);font-size:.95rem}
+.t-marcador{position:sticky;top:0;z-index:1;background:var(--marfil);border-bottom:1px solid var(--linea);margin:0;padding:.45rem 0;font-size:.95rem;font-variant-numeric:tabular-nums}
+.t-pregunta{background:var(--papel);border:1px solid var(--linea);padding:1rem;margin:1rem 0}
+.t-enun{font-size:1.1rem;line-height:1.5;margin:0 0 .8rem}
+.t-enun:focus{outline:none}
+.t-num{font-weight:700;color:var(--teja)}
+.t-opciones{display:grid;gap:.5rem}
+.t-op{display:block;width:100%;text-align:left;font:inherit;line-height:1.45;color:var(--tinta);background:#fff;border:1px solid var(--borde);border-radius:4px;padding:.6rem .75rem;cursor:pointer}
+.t-op:hover:not(:disabled){border-color:var(--azul);background:#F1F4FD}
+.t-op:focus-visible{outline:3px solid var(--teja);outline-offset:2px}
+.t-op[aria-pressed="true"]{border-color:var(--azul);background:#E6ECFB;box-shadow:inset 4px 0 0 var(--azul)}
+.t-op[aria-pressed="true"] .t-letra::before{content:"● "}
+.t-op:disabled{cursor:default;color:var(--tinta);opacity:1}
+.t-letra{font-weight:700;margin-right:.15rem}
+.t-op.t-bien{border-color:#1E7B3A;background:#E7F4EA;box-shadow:inset 4px 0 0 #1E7B3A}
+.t-op.t-mal{border-color:var(--teja);background:#FBE9E4;box-shadow:inset 4px 0 0 var(--teja)}
+.t-op.t-bien::after{content:" ✓ correcta";font-weight:700;color:#1E7B3A}
+.t-op.t-mal::after{content:" ✗ tu respuesta";font-weight:700;color:var(--teja)}
+.t-feedback{margin-top:.8rem;padding:.6rem .8rem;border-left:4px solid var(--borde);background:var(--marfil)}
+.t-fb-bien{border-left-color:#1E7B3A}
+.t-fb-mal{border-left-color:var(--teja)}
+.t-fb-blanco{border-left-color:var(--gris)}
+.t-veredicto{font-weight:700;margin:.1rem 0 .3rem}
+p.t-fb-bien{color:#1E7B3A}
+p.t-fb-mal{color:var(--teja)}
+.t-fund{margin:.25rem 0;font-size:.97rem}
+.t-acciones{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
+.t-sec,.t-borrar{font:inherit;font-size:.95rem;background:none;border:1px solid var(--borde);border-radius:4px;padding:.45rem .8rem;color:var(--tinta);cursor:pointer}
+.t-sec:hover,.t-borrar:hover{border-color:var(--teja);color:var(--teja)}
+.t-sec:focus-visible,.t-borrar:focus-visible{outline:3px solid var(--teja);outline-offset:2px}
+.t-borrar:disabled{cursor:default;color:var(--gris)}
+.t-pie-test{margin-top:2rem;border-top:1px solid var(--linea)}
+.t-resultado{background:var(--papel);border:1px solid var(--linea);border-top:4px solid var(--azul);padding:.5rem 1rem 1rem;margin:1rem 0}
+.t-resultado h2{font-size:1.9rem;margin-top:.5rem}
+.t-resultado h2:focus{outline:none}
+.t-resultado h3{font-size:1.3rem;margin-top:1rem}
+.t-cifras{font-variant-numeric:tabular-nums}
+.t-neta strong{font-size:1.3rem}
+.t-falladas{padding-left:1.2rem}
+.t-falladas li{margin:.5rem 0;line-height:1.45}
+.t-aviso{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--teja);padding:.6rem 1rem}
+.t-barra{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;background:var(--tinta);color:var(--marfil);padding:.5rem .75rem;margin:1rem 0;font-variant-numeric:tabular-nums}
+.t-barra .boton{margin:0 0 0 auto;min-width:9.5rem;text-align:center}
+.t-barra-fin{background:var(--azul)}
+.t-tiempo{font-weight:700}
+.t-examen{scroll-margin-top:4rem}
+.t-op,.t-enun,.t-acciones{scroll-margin-top:5.5rem;scroll-margin-bottom:1rem}
+html{scroll-padding-top:5.5rem}
+.t-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.t-aviso + .t-barra{margin-top:.5rem}
+.t-pendiente{color:var(--gris);font-style:italic}
+@media (max-height:30rem),(max-width:22rem){.t-barra,.t-marcador{position:static}}
+@media (max-width:30rem){.t-barra{font-size:.85rem;gap:.25rem .6rem;padding:.4rem .55rem}.t-barra .boton{min-width:7.5rem;padding:.35rem .6rem;font-size:1rem}}
+@media (forced-colors:active){.t-op[aria-pressed="true"],.t-op.t-bien,.t-op.t-mal{border:3px solid Highlight}.t-op:focus-visible{outline:3px solid CanvasText;outline-offset:2px}}
+
+@media print{
+  .t-barra,.t-marcador,.t-acciones,.t-pie-test{display:none}
+  .t-pregunta{break-inside:avoid}
+}
