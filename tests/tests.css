@@ -87,3 +87,16 @@ html{scroll-padding-top:5.5rem}
   .t-barra,.t-marcador,.t-acciones,.t-pie-test{display:none}
   .t-pregunta{break-inside:avoid}
 }
+
+/* Temario por entregas */
+.t-grupos{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:.75rem}
+.t-grupos>li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.6rem 1rem}
+.t-grupos>li.g-propio{border-left-color:var(--teja)}
+.t-tipo{margin:0 0 .3rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.t-grupo{list-style:none;margin:0;padding:0}
+.t-grupo li{margin:.15rem 0;line-height:1.4}
+.t-sub{display:inline-block;min-width:2.8rem;font-weight:700;color:var(--azul)}
+.t-grupo .t-n{font-weight:700;margin-right:.35rem}
+.t-ruta{color:var(--gris);margin:0}
+.t-enun{margin:0 0 .25rem;line-height:1.4;font-weight:600}
+.t-nums{margin:0 0 .25rem;font-size:.95rem}
