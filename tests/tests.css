@@ -1,7 +1,7 @@
 /* Sección «Tests»: listas de temas y la página de práctica. Usa los colores de estilo.css. */
 
 .t-subescalas{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:.75rem}
-.t-subescalas li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.75rem 1rem}
+.t-subescalas>li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.75rem 1rem}
 .t-subescalas h3{font-size:1.6rem}
 .t-subescalas h3 a{text-decoration:none;color:var(--tinta)}
 .t-subescalas h3 a:hover{color:var(--teja)}
@@ -88,7 +88,14 @@ html{scroll-padding-top:5.5rem}
   .t-pregunta{break-inside:avoid}
 }
 
-/* Temario por entregas */
+/* Temario: una página por bloque y subescala */
+.t-elige{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.t-elige small{color:var(--gris)}
+ul.t-elige:not(.t-subescalas ul){margin:1rem 0 2rem;display:grid;gap:.6rem}
+.t-bajar{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--teja);padding:.9rem 1rem;margin:1rem 0 1.5rem;line-height:1.6}
+.t-bajar small{color:var(--gris)}
+.t-huella{font-size:.75rem;overflow-wrap:anywhere}
+ol.t-temas{list-style:none}
 .t-grupos{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:.75rem}
 .t-grupos>li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.6rem 1rem}
 .t-grupos>li.g-propio{border-left-color:var(--teja)}
