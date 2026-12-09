@@ -96,6 +96,8 @@ ul.t-elige:not(.t-subescalas ul){margin:1rem 0 2rem;display:grid;gap:.6rem}
 .t-bajar small{color:var(--gris)}
 .t-huella{font-size:.75rem;overflow-wrap:anywhere}
 ol.t-temas{list-style:none}
+.t-temas li.t-prelim{background:var(--papel)}
+.t-prelim small{color:var(--gris);white-space:nowrap}
 .t-grupos{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:.75rem}
 .t-grupos>li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.6rem 1rem}
 .t-grupos>li.g-propio{border-left-color:var(--teja)}
