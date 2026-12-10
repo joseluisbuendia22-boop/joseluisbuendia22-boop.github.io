@@ -1,111 +1,352 @@
-/* Sección «Tests»: listas de temas y la página de práctica. Usa los colores de estilo.css. */
+/* Secciones «Tests» y «Temario»: listas de subescalas y de temas, la descarga del temario, la práctica, el panel de
+   preguntas y el progreso. Dirección «Editorial clásica», con las variables de estilos/estilo.css. Acierto y fallo
+   llevan sus colores propios (--bien, --error), distintos del acento, y además un signo: nunca solo el color. */
 
-.t-subescalas{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:.75rem}
-.t-subescalas>li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.75rem 1rem}
-.t-subescalas h3{font-size:1.6rem}
-.t-subescalas h3 a{text-decoration:none;color:var(--tinta)}
-.t-subescalas h3 a:hover{color:var(--teja)}
-.t-subescalas p{margin:.3rem 0 0;color:var(--gris);font-size:.95rem}
+/* ===== 1. Subescalas y bloques ===== */
+.t-subescalas{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:0}
+.t-subescalas>li{border-top:1px solid var(--linea);padding:1rem 0 .9rem}
+.t-subescalas>li:first-child{border-top-color:var(--filete)}
+.t-subescalas h3{font-size:var(--h-seccion);line-height:1.2}
+.t-subescalas h3 a{color:var(--tinta);text-decoration:none}
+@media (hover:hover){.t-subescalas h3 a:hover{color:var(--acento)}}
+.t-subescalas p{margin:.3rem 0 0;color:var(--gris);font-size:var(--t-m);font-variant-numeric:lining-nums}
+/* En los tests, la fila entera lleva a su página (en el temario, cada bloque tiene varios enlaces) */
+.t-subescalas:not(.t-temario)>li{position:relative}
+.t-subescalas:not(.t-temario) h3 a::after{content:"";position:absolute;inset:0}
+@media (hover:hover){.t-subescalas:not(.t-temario)>li:hover h3 a{color:var(--acento);text-decoration:underline;text-decoration-color:var(--acento)}}
+.t-subescalas .t-elige{flex-direction:column;gap:0}
+.t-subescalas .t-elige a{display:inline-block;padding-block:.55rem}
+.t-elige{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.t-elige small{color:var(--gris)}
+ul.t-elige:not(.t-subescalas ul){margin:1rem 0 2rem;display:grid;gap:0}
+ul.t-elige:not(.t-subescalas ul)>li{position:relative;border-top:1px solid var(--linea);padding:.9rem 0}
+ul.t-elige:not(.t-subescalas ul)>li:last-child{border-bottom:1px solid var(--linea)}
+ul.t-elige:not(.t-subescalas ul)>li>a::after{content:"";position:absolute;inset:0}
 
-.t-reglas{background:var(--papel);border:1px solid var(--linea);padding:.25rem 1rem .5rem;margin:1.5rem 0}
-.t-reglas h2{font-size:1.7rem;margin-top:.6rem}
-.t-nota{color:var(--gris);font-size:.9rem;line-height:1.5}
-.t-descargas{padding-left:1.2rem}
-.t-descargas li{margin:.35rem 0}
-.t-descargas small{color:var(--gris);white-space:nowrap}
-.t-migas{margin:0 0 .25rem;font-size:.95rem}
-.t-saltos{font-size:.95rem}
+/* ===== 2. Reglas, notas y descargas ===== */
+.t-reglas{background:var(--papel);border:1px solid var(--linea);border-top-color:var(--acento);padding:.5rem 1.25rem .9rem;margin:1.5rem 0}
+.t-reglas h2{font-size:var(--h-seccion);margin-top:.6rem}
+.t-nota{color:var(--gris);font-size:var(--t-m);line-height:1.5}
+.t-descargas{list-style:none;padding:0;margin:.75rem 0 0;border-top:1px solid var(--filete)}
+.t-descargas li{display:grid;grid-template-columns:1fr auto;gap:.15rem 1.25rem;align-items:baseline;padding:.6rem 0;margin:0;border-bottom:1px solid var(--linea)}
+.t-descargas small{color:var(--gris);text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.t-descargas a{padding-block:.55rem;margin-block:-.55rem}
+@media (max-width:30rem){.t-descargas li{grid-template-columns:1fr}.t-descargas small{text-align:left}}
 
+/* ===== 3. Listas de temas (el temario o los tests de una subescala) ===== */
 .t-parte{margin-top:1.5rem}
-.t-temas{list-style:none;margin:.5rem 0 0;padding:0;border-top:1px solid var(--linea)}
-.t-temas li{display:grid;grid-template-columns:2.2rem 1fr;gap:.1rem .6rem;padding:.55rem 0;border-bottom:1px solid var(--linea)}
-.t-n{font-family:var(--titular);font-size:1.35rem;line-height:1.1;color:var(--teja)}
-.t-tit{line-height:1.4}
-.t-acc{grid-column:2;font-size:.95rem;white-space:nowrap}
-.t-acc small{color:var(--gris)}
+.t-temas{list-style:none;margin:.5rem 0 0;padding:0;border-top:1px solid var(--filete)}
+.t-temas li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.1rem .75rem;padding:.8rem 0;border-bottom:1px solid var(--linea)}
+/* El número del tema, a la derecha de su columna, en cifras de caja alta y tabulares */
+.t-n{font-size:1.25rem;line-height:1.3;color:var(--acento);text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.t-tit{line-height:1.45}
+/* Las acciones de cada fila, en redonda y en el acento: sin versalitas, que se repiten en cada tema */
+.t-acc{grid-column:2;font-size:var(--t-m);white-space:nowrap}
+.t-acc a{display:inline-block;padding-block:.65rem;margin-block:-.65rem;font-size:1rem;color:var(--acento);text-decoration:none}
+.t-acc a+a{margin-left:1.25rem}
+.t-acc small{color:var(--gris);font-variant-numeric:lining-nums}
+@media (hover:hover){.t-acc a:hover{text-decoration:underline;text-decoration-color:var(--acento)}}
+@media (min-width:44rem){.t-temas li{grid-template-columns:2.2rem minmax(0,1fr) auto;column-gap:1rem}.t-acc{grid-column:3;grid-row:1;align-self:baseline}}
+/* En pantalla ancha, las acciones de todas las filas en las mismas columnas: la lista lleva la rejilla y cada fila
+   la hereda (subgrid). En el temario, «Leer en el PDF» va siempre en la misma columna y «Test del tema» en la de al
+   lado, que queda vacía en la introducción; así los enunciados tienen todos el mismo ancho. En los simulacros, lo
+   hecho, «Examen» y «Estudio», cada uno en su columna. */
+@media (min-width:44rem){
+  @supports (grid-template-columns:subgrid){
+    .t-temas{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto auto;column-gap:1.25rem}
+    .t-temas.t-con-hecho{grid-template-columns:2.2rem minmax(0,1fr) auto auto auto}
+    .t-temas li{grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}
+    .t-temas .t-acc:not(.t-pendiente){display:contents}
+    .t-temas .t-acc.t-pendiente{grid-column:3/-1;grid-row:1}
+    .t-temas .t-acc>a:first-of-type{grid-column:3;grid-row:1}
+    .t-temas .t-acc>a+a{grid-column:4;grid-row:1;margin-left:0}
+    .t-temas.t-con-hecho .t-hecho{grid-column:3;grid-row:1}
+    .t-temas.t-con-hecho .t-acc>a:first-of-type{grid-column:4}
+    .t-temas.t-con-hecho .t-acc>a+a{grid-column:5}
+    /* Los temas de los tests de cada subescala (en columnas desde 60rem; con menos ancho, las acciones van debajo del
+       enunciado: apartado 8): «Leer en el temario» (temas 1 a 11 de la parte general), lo hecho y «Practicar», por
+       ese orden, que es el de la página; «Practicar», siempre en la última columna, y el aviso de la batería
+       pendiente, en la misma, donde iría «Practicar» (haya progreso o no). La de «Leer en el temario» va justo
+       detrás del enunciado y la de lo hecho, delante de «Practicar»: en las filas que no las llevan, las ocupa el
+       enunciado (abajo). */
+    .t-parte .t-temas:not(.t-sims) .t-acc>.t-leer{grid-column:3}
+    .t-parte .t-temas:not(.t-sims) .t-acc>a:not(.t-leer){grid-column:-2;margin-left:0}
+    .t-parte .t-temas.t-con-hecho:not(.t-sims) .t-hecho{grid-column:4}
+    .t-parte .t-temas:not(.t-sims) .t-acc.t-pendiente{grid-column:-2}
+  }
+}
+/* Aparte, porque «:has» no lo entienden todos los navegadores que entienden «subgrid»: donde no, esas columnas se
+   quedan vacías, como antes. Sin «Leer en el temario», el enunciado llega hasta lo hecho; sin «Leer» y sin lo hecho
+   (o en una lista sin progreso), hasta «Practicar». Con «Leer en el temario» y sin lo hecho, la columna de lo hecho
+   se queda vacía: «Leer» tiene que seguir en la suya. Desde 60rem, que es donde los tests van en columnas (con
+   menos ancho, las acciones van debajo del enunciado: apartado 8). */
+@media (min-width:60rem){
+  @supports (grid-template-columns:subgrid) and selector(:has(*)){
+    .t-parte .t-temas:not(.t-sims) li:not(:has(.t-leer))>.t-tit{grid-column:2/4}
+    .t-parte .t-temas:not(.t-sims) li:not(:has(.t-leer)):not(:has(.t-hecho))>.t-tit{grid-column:2/-2}
+  }
+}
+/* En los tests, la fila entera lleva a «Practicar» */
+.t-parte .t-temas:not(.t-sims) li{position:relative}
+.t-parte .t-temas:not(.t-sims) .t-acc a:not(.t-leer)::after{content:"";position:absolute;inset:0}
+.t-acc .t-leer{position:relative;z-index:1}
+@media (hover:hover){.t-parte .t-temas:not(.t-sims) li:hover{background:var(--papel)}
+  .t-parte .t-temas:not(.t-sims) li:hover .t-acc a:not(.t-leer){text-decoration:underline;text-decoration-color:var(--acento)}}
+/* Desde 44rem, la lista, más ancha que la medida de lectura (hasta 56rem, que alcanza a 60rem de pantalla), y con
+   ella lo que la acompaña en la página: a la medida de lectura, el enunciado se quedaba en 186 px a 1024 px con
+   progreso. La entradilla sigue a la medida de lectura. */
+@media screen and (min-width:44rem){
+  main:not(.ancho) .marco:has(>.t-temas,>.t-parte)>*:not(.cab-pag){max-width:56rem}
+}
+/* Temario, página de subescala: cada parte con sus páginas y el enlace que abre el PDF en la primera. La
+   introducción, en papel, con el fondo justo en la columna (sin salirse de los filetes) y el sello de la marca. */
+.t-indice .t-acc{display:flex;flex-wrap:wrap;gap:1.3rem 1.25rem;white-space:normal}
+.t-indice .t-acc a{white-space:nowrap}
+.t-indice .t-acc a+a{margin-left:0}
+.t-pags{grid-column:2;color:var(--gris);font-size:var(--t-s);line-height:1.4;font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:43.99rem){.t-indice .t-acc{margin-top:.4rem}}
+.t-temas li.t-prelim{background:var(--papel)}
+.t-prelim small{color:var(--gris);white-space:nowrap}
+.t-prelim .t-n::before{content:"";display:inline-block;width:.6rem;height:.6rem;border:1px solid var(--acento);padding:1px;
+  background:var(--acento) content-box;vertical-align:.1rem}
+/* El tema al que se llega desde los tests (#tema-N), resaltado, también sin salirse de la columna */
+.t-indice li:target{background:var(--resalte);box-shadow:inset 2px 0 0 var(--acento)}
+/* La introducción al temario, a tamaño de texto */
+.t-intro .entradilla{font-size:inherit;line-height:1.6}
 
-/* práctica */
+/* ===== 4. Saltos a cada parte y «Otras subescalas»: los mismos botones con filete, en redonda ===== */
+.t-saltos{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5rem;margin:0 -1.25rem 1rem;padding:.5rem 1.25rem;
+  background:var(--fondo);border-bottom:1px solid var(--linea)}
+.t-saltos a,.t-cambia a{display:inline-block;font-size:1rem;line-height:1.25;color:var(--tinta);text-decoration:none;
+  border:1px solid var(--borde);padding:.7rem .9rem .72rem}
+@media (hover:hover){.t-saltos a:hover,.t-cambia a:hover{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}}
+@media (min-width:44rem){.t-saltos{margin-inline:0;padding-inline:0}}
+@media (max-width:43.99rem){main:not(.ancho) .marco>.t-saltos{max-width:none}.t-saltos{gap:.4rem}.t-saltos a{font-size:.95rem;padding:.75rem .65rem}}
+@media (max-width:22rem){.t-saltos{position:static}}
+.t-cambia{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.75rem 0 0;color:var(--gris);font-size:var(--t-m)}
+.t-cambia>span{margin-right:.2rem}
+
+/* ===== 5. La descarga del temario, su huella y «Guardar para usar sin conexión» ===== */
+.t-bajar{background:var(--papel);border:1px solid var(--linea);border-top-color:var(--acento);padding:1.1rem 1.25rem;margin:1rem 0 1.5rem;line-height:1.6}
+.t-bajar small{display:block;margin-top:.45rem;color:var(--gris);font-variant-numeric:lining-nums}
+.t-huella{margin-top:.35rem;font-size:var(--t-m);color:var(--gris)}
+.t-huella summary{display:inline-block;cursor:pointer;color:var(--tinta);text-decoration:underline;text-decoration-color:var(--subraya);
+  text-underline-offset:.2em;padding-block:.65rem;margin-block:-.4rem}
+.t-huella summary::-webkit-details-marker{display:none}
+.t-huella summary::before{content:"▸ ";content:"▸ " / "";text-decoration:none;display:inline-block;width:1em;color:var(--acento)}
+.t-huella[open] summary::before{content:"▾ ";content:"▾ " / ""}
+@media (hover:hover){.t-huella summary:hover{color:var(--acento)}}
+.t-huella p{margin:.3rem 0 0;line-height:1.45}
+.t-hash{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:var(--t-xs);line-height:1.35;overflow-wrap:anywhere}
+/* Guardar para usar sin conexión (lo pone el script común): el botón y, al lado, lo que ocupa o desde cuándo está */
+.t-guardar[hidden]{display:none}
+.t-guardar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 1rem;line-height:1.45}
+.t-guardar .t-guardar-nota{flex:1 1 16rem;color:var(--gris);font-size:var(--t-m);font-variant-numeric:lining-nums}
+.t-guardar .t-guardar-estado{flex-basis:100%;font-size:var(--t-m)}
+.t-guardar .t-guardar-estado:empty{display:none}
+.t-guardar .t-sec[aria-disabled="true"]{opacity:.6;cursor:progress}
+.t-bajar .t-guardar{margin:.75rem 0 .25rem}
+
+/* ===== 6. La práctica ===== */
 .test{margin:.5rem 0 2rem}
 .test [hidden]{display:none!important}
-.t-cab h1{font-size:1.75rem;margin:.1rem 0 .5rem}
-.t-ruta{margin:0;color:var(--gris);font-size:.95rem}
-.t-marcador{position:sticky;top:0;z-index:1;background:var(--marfil);border-bottom:1px solid var(--linea);margin:0;padding:.45rem 0;font-size:.95rem;font-variant-numeric:tabular-nums}
-.t-pregunta{background:var(--papel);border:1px solid var(--linea);padding:1rem;margin:1rem 0}
-.t-enun{font-size:1.1rem;line-height:1.5;margin:0 0 .8rem}
+.t-cab h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 .5rem}
+.t-cab-enun{font-size:var(--t-l);line-height:1.4;color:var(--gris);margin:0 0 .75rem;text-wrap:pretty}
+@media (max-width:30rem){.t-cab h1{font-size:2rem}}
+/* El marcador y la barra del simulacro: cifras de caja alta y tabulares, para que no bailen */
+.t-marcador{position:sticky;top:0;z-index:1;background:var(--fondo);border-bottom:1px solid var(--linea);margin:0;padding:.45rem 0;
+  font-size:var(--t-m);font-variant-numeric:lining-nums tabular-nums}
+.t-pregunta{background:var(--papel);border:1px solid var(--linea);padding:1.25rem 1.25rem 1.1rem;margin:1.25rem 0}
+@media (max-width:30rem){.t-pregunta{padding:1rem .9rem}}
+.t-enun{font-size:var(--t-l);font-weight:400;line-height:1.45;letter-spacing:0;margin:0 0 .9rem;text-wrap:pretty}
 .t-enun:focus{outline:none}
-.t-num{font-weight:700;color:var(--teja)}
+/* Con el foco en el enunciado funcionan los atajos de teclado: se ve */
+.t-enun:focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+.t-num{color:var(--acento);font-variant-numeric:lining-nums}
 .t-opciones{display:grid;gap:.5rem}
-.t-op{display:block;width:100%;text-align:left;font:inherit;line-height:1.45;color:var(--tinta);background:#fff;border:1px solid var(--borde);border-radius:4px;padding:.6rem .75rem;cursor:pointer}
-.t-op:hover:not(:disabled){border-color:var(--azul);background:#F1F4FD}
-.t-op:focus-visible{outline:3px solid var(--teja);outline-offset:2px}
-.t-op[aria-pressed="true"]{border-color:var(--azul);background:#E6ECFB;box-shadow:inset 4px 0 0 var(--azul)}
-.t-op[aria-pressed="true"] .t-letra::before{content:"● "}
+.t-op{display:block;width:100%;text-align:left;font:inherit;font-family:var(--serifa);line-height:1.45;color:var(--tinta);background:var(--fondo);
+  border:1px solid var(--borde);border-radius:0;padding:.7rem .9rem;cursor:pointer;text-wrap:pretty}
+@media (hover:hover){.t-op:hover:not(:disabled){border-color:var(--tinta);background:var(--papel)}}
+.t-op:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
 .t-op:disabled{cursor:default;color:var(--tinta);opacity:1}
-.t-letra{font-weight:700;margin-right:.15rem}
-.t-op.t-bien{border-color:#1E7B3A;background:#E7F4EA;box-shadow:inset 4px 0 0 #1E7B3A}
-.t-op.t-mal{border-color:var(--teja);background:#FBE9E4;box-shadow:inset 4px 0 0 var(--teja)}
-.t-op.t-bien::after{content:" ✓ correcta";font-weight:700;color:#1E7B3A}
-.t-op.t-mal::after{content:" ✗ tu respuesta";font-weight:700;color:var(--teja)}
-.t-feedback{margin-top:.8rem;padding:.6rem .8rem;border-left:4px solid var(--borde);background:var(--marfil)}
-.t-fb-bien{border-left-color:#1E7B3A}
-.t-fb-mal{border-left-color:var(--teja)}
+.t-letra{color:var(--gris);font-variant-caps:all-small-caps;letter-spacing:.05em;margin-right:.15rem}
+/* La marcada, con un filete de tinta; la correcta y la fallada, en sus colores y con su signo */
+.t-op[aria-pressed="true"]{border-color:var(--tinta);background:var(--resalte);box-shadow:inset 3px 0 0 var(--tinta)}
+.t-op[aria-pressed="true"] .t-letra::before{content:"● ";content:"● " / ""}
+.t-op.t-bien{border-color:var(--bien);background:var(--bien-fondo);box-shadow:inset 3px 0 0 var(--bien)}
+.t-op.t-mal{border-color:var(--error);background:var(--error-fondo);box-shadow:inset 3px 0 0 var(--error)}
+.t-op.t-bien::after{content:" ✓ correcta";content:" ✓ correcta" / ", correcta";font-style:italic;color:var(--bien)}
+.t-op.t-mal::after{content:" ✗ tu respuesta";content:" ✗ tu respuesta" / ", tu respuesta";font-style:italic;color:var(--error)}
+.t-feedback{margin-top:.8rem;padding:.7rem 1rem;border-left:2px solid var(--borde);background:var(--fondo)}
+.t-fb-bien{border-left-color:var(--bien)}
+.t-fb-mal{border-left-color:var(--error)}
 .t-fb-blanco{border-left-color:var(--gris)}
 .t-veredicto{font-weight:700;margin:.1rem 0 .3rem}
-p.t-fb-bien{color:#1E7B3A}
-p.t-fb-mal{color:var(--teja)}
-.t-fund{margin:.25rem 0;font-size:.97rem}
+p.t-fb-bien{color:var(--bien)}
+p.t-fb-mal{color:var(--error)}
+.t-fund{margin:.25rem 0;font-size:var(--t-m)}
 .t-acciones{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
-.t-sec,.t-borrar{font:inherit;font-size:.95rem;background:none;border:1px solid var(--borde);border-radius:4px;padding:.45rem .8rem;color:var(--tinta);cursor:pointer}
-.t-sec:hover,.t-borrar:hover{border-color:var(--teja);color:var(--teja)}
-.t-sec:focus-visible,.t-borrar:focus-visible{outline:3px solid var(--teja);outline-offset:2px}
-.t-borrar:disabled{cursor:default;color:var(--gris)}
+@media (max-width:30rem){.t-acciones .boton{flex:1 1 100%;text-align:center}}
+/* Botones secundarios: contorno de 1 px que se rellena al pasar por encima; en redonda, para que los largos
+   («Borrar mi progreso en este navegador») quepan en una línea también en el móvil */
+.t-sec,.t-borrar,.t-sec-enlace,.t-acciones .t-volver{display:inline-block;font:400 1rem/1.25 var(--serifa);letter-spacing:0;text-align:left;
+  color:var(--tinta);background:transparent;border:1px solid var(--borde);border-radius:0;padding:.7rem 1rem .72rem;text-decoration:none;cursor:pointer}
+@media (hover:hover){.t-sec:hover,.t-borrar:hover:not(:disabled),.t-sec-enlace:hover,.t-acciones .t-volver:hover{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}}
+.t-sec:focus-visible,.t-borrar:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.t-borrar:disabled{cursor:default;color:var(--gris);border-color:var(--linea)}
 .t-pie-test{margin-top:2rem;border-top:1px solid var(--linea)}
-.t-resultado{background:var(--papel);border:1px solid var(--linea);border-top:4px solid var(--azul);padding:.5rem 1rem 1rem;margin:1rem 0}
+@media (hover:none) and (pointer:coarse){.t-atajos{display:none}}
+.t-resultado{background:var(--papel);border:1px solid var(--linea);border-top-color:var(--acento);padding:.5rem 1.25rem 1rem;margin:1rem 0}
 .t-resultado h2{font-size:1.9rem;margin-top:.5rem}
 .t-resultado h2:focus{outline:none}
-.t-resultado h3{font-size:1.3rem;margin-top:1rem}
-.t-cifras{font-variant-numeric:tabular-nums}
-.t-neta strong{font-size:1.3rem}
-.t-falladas{padding-left:1.2rem}
+.t-resultado h3{font-size:var(--t-l);margin-top:1rem}
+.t-cifras{font-variant-numeric:lining-nums tabular-nums}
+.t-neta strong{font-size:1.3rem;font-variant-numeric:lining-nums}
+.t-falladas{list-style:none;padding-left:0}
 .t-falladas li{margin:.5rem 0;line-height:1.45}
-.t-aviso{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--teja);padding:.6rem 1rem}
-.t-barra{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;background:var(--tinta);color:var(--marfil);padding:.5rem .75rem;margin:1rem 0;font-variant-numeric:tabular-nums}
+.t-aviso{background:var(--papel);border:1px solid var(--linea);border-top-color:var(--acento);padding:.6rem 1rem}
+.t-pendiente{color:var(--gris);font-style:italic}
+.t-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* El simulacro: la barra fija, en papel entre dos filetes, con el reloj y «Entregar» */
+.t-barra{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;
+  background:var(--fondo);color:var(--tinta);border-block:1px solid var(--filete);padding:.55rem 0;margin:1rem 0;font-variant-numeric:lining-nums tabular-nums}
 .t-barra .boton{margin:0 0 0 auto;min-width:9.5rem;text-align:center}
-.t-barra-fin{background:var(--azul)}
+@media (hover:hover){.t-barra .boton:hover{background:transparent;color:var(--tinta)}}
+.t-barra-fin{background:var(--papel)}
 .t-tiempo{font-weight:700}
+.t-poco{color:var(--error)}
+.t-aviso + .t-barra{margin-top:.5rem}
 .t-examen{scroll-margin-top:4rem}
 .t-op,.t-enun,.t-acciones{scroll-margin-top:5.5rem;scroll-margin-bottom:1rem}
 html{scroll-padding-top:5.5rem}
-.t-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.t-aviso + .t-barra{margin-top:.5rem}
-.t-pendiente{color:var(--gris);font-style:italic}
 @media (max-height:30rem),(max-width:22rem){.t-barra,.t-marcador{position:static}}
-@media (max-width:30rem){.t-barra{font-size:.85rem;gap:.25rem .6rem;padding:.4rem .55rem}.t-barra .boton{min-width:7.5rem;padding:.35rem .6rem;font-size:1rem}}
-@media (forced-colors:active){.t-op[aria-pressed="true"],.t-op.t-bien,.t-op.t-mal{border:3px solid Highlight}.t-op:focus-visible{outline:3px solid CanvasText;outline-offset:2px}}
+@media (max-width:30rem){.t-barra{font-size:var(--t-s);gap:.25rem .6rem;padding:.4rem 0}.t-barra .boton{min-width:7.5rem;min-height:2.75rem;padding:.35rem .6rem;font-size:1rem}}
 
-@media print{
-  .t-barra,.t-marcador,.t-acciones,.t-pie-test{display:none}
-  .t-pregunta{break-inside:avoid}
+/* ===== 7. El panel de preguntas. En pantalla ancha, en la columna de la derecha y fijo al desplazarse; en el móvil,
+   plegado bajo el marcador. El estado va en el color y en un signo (✓ ✗ – ●). Las casillas, ligeras: sin relleno,
+   el número en gris y aire entre ellas, pero con el borde a 3:1. ===== */
+.t-panel{margin:.75rem 0 0}
+.t-panel-det{background:var(--papel);border:1px solid var(--linea)}
+.t-panel-res{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;min-height:2.75rem;padding:.6rem .75rem;cursor:pointer;list-style:none}
+.t-panel-res::-webkit-details-marker{display:none}
+.t-panel-res::before{content:"▸";content:"▸" / "";display:inline-block;width:.8em;color:var(--acento)}
+.t-panel-det[open] .t-panel-res::before{content:"▾";content:"▾" / ""}
+.t-panel-res:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.t-panel-tit{font-size:var(--versal);line-height:1.1;font-variant-caps:all-small-caps;letter-spacing:.06em}
+.t-panel-cuenta{color:var(--gris);font-size:var(--t-s);font-variant-numeric:lining-nums tabular-nums}
+.t-rejilla{list-style:none;margin:0;padding:0 .75rem .6rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(2.375rem,1fr));gap:.4rem .3rem}
+.t-rejilla li{margin:0}
+.t-casilla{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:2.75rem;padding:0;
+  font:400 var(--t-m)/1 var(--serifa);font-variant-numeric:lining-nums tabular-nums;color:var(--gris);background:transparent;
+  border:1px solid var(--borde);border-radius:0;cursor:pointer}
+.t-signo{position:absolute;top:.15rem;right:.2rem;font-size:.6875rem;line-height:1;font-weight:700}
+@media (hover:hover){.t-casilla:hover{border-color:var(--tinta);color:var(--tinta)}}
+.t-casilla:focus-visible{outline:3px solid var(--acento);outline-offset:2px;position:relative;z-index:1}
+.t-casilla[aria-current="step"]{color:var(--tinta);border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta);font-weight:700}
+.t-c-respondida{color:var(--tinta);border-color:var(--tinta);background:var(--resalte)}
+.t-c-respondida .t-signo{color:var(--tinta)}
+.t-c-acertada{color:var(--tinta);border-color:var(--bien);background:var(--bien-fondo)}
+.t-c-acertada .t-signo{color:var(--bien)}
+.t-c-fallada{color:var(--tinta);border-color:var(--error);background:var(--error-fondo)}
+.t-c-fallada .t-signo{color:var(--error)}
+.t-c-blanco{border-style:dashed}
+.t-c-blanco .t-signo{color:var(--gris)}
+.t-leyenda{margin:0;padding:0 .75rem .6rem;color:var(--gris);font-size:var(--t-s);line-height:1.4}
+@media (min-width:62rem){
+  .test{position:relative}
+  .t-panel{position:absolute;top:0;bottom:0;left:calc(100% + 3rem);width:15rem;margin:0}
+  .t-panel-det{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto}
+  .t-panel-res{cursor:default;min-height:0}
+  .t-panel-res::before{display:none}
+}
+/* Con muchas preguntas (un simulacro: 105), más ancho donde cabe, con 8 columnas: quedan 14 filas en vez de 21 */
+@media (min-width:68rem){.t-panel-ancho{width:23.5rem}}
+
+/* ===== 8. Lo hecho en cada tema (acertadas de las que tiene) ===== */
+/* «22/30 acertadas» y, si lleva más hechas que acertadas, «30 hechas»: en el móvil, en el mismo renglón y tras « · »;
+   en pantalla ancha, debajo. Cada uno, sin partirse. La raya de debajo, solo bajo la cifra. */
+.t-hecho{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .4rem;margin-right:1.1rem;font-size:var(--t-s);line-height:1.2;color:var(--gris)}
+.t-acertadas,.t-hechas{font-variant-numeric:lining-nums;white-space:nowrap}
+.t-hechas::before{content:"·";margin-right:.4rem}
+/* En bloque en línea: así la raya de debajo (en el relleno) cuenta en el alto del renglón y no pisa «30 hechas» */
+.t-cifra{display:inline-block;font-variant-numeric:lining-nums tabular-nums;padding-bottom:.2rem;
+  background:linear-gradient(var(--bien),var(--bien)) left bottom/var(--hecho,0%) 2px no-repeat,
+             linear-gradient(var(--linea),var(--linea)) left bottom/100% 2px no-repeat}
+/* «Examen sin entregar»: un estado, no una acción; en gris, más pequeño y con su signo (el de «respondida») */
+.t-abierto{color:var(--gris);font-size:var(--t-xs);white-space:nowrap}
+.t-abierto::before{content:"● ";content:"● " / "";color:var(--tinta)}
+@media (max-width:43.99rem){
+  /* Las acciones de cada fila de los tests se parten entre ellas, nunca por dentro: a 320 px, «Leer en el temario» y
+     «Practicar» no caben en un renglón */
+  .t-parte .t-temas .t-acc{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.25rem;white-space:normal}
+  .t-parte .t-temas .t-acc a{white-space:nowrap}
+  .t-parte .t-temas .t-acc a+a{margin-left:0}
+  /* Lo hecho, en su propio renglón, justo encima de «Practicar» (o de «Examen») */
+  .t-con-hecho .t-hecho{margin-right:0;flex-basis:100%}
+}
+@media (min-width:44rem){
+  /* Sin subgrid (navegadores de antes de 2023), las acciones de cada fila, en su columna y en el orden de la página;
+     lo hecho, apilado */
+  .t-con-hecho .t-acc{display:flex;align-items:baseline;gap:0 1.25rem}
+  .t-con-hecho .t-acc a+a{margin-left:0}
+  .t-con-hecho .t-hecho{flex-direction:column;align-items:flex-start;gap:.15rem;margin:0}
+  .t-con-hecho .t-hechas::before{content:none}
+  /* Con subgrid, lo hecho va en su columna (apartado 3), igual de apilado */
+  @supports (grid-template-columns:subgrid){
+    .t-con-hecho .t-hecho,.t-sims .t-hecho{position:static;flex-direction:column;align-items:flex-start;gap:.15rem;margin:0;max-width:none}
+  }
+}
+/* Entre 44 y 60rem, en las listas de temas de los tests (no en la de simulacros), haya progreso o no: las
+   acciones, debajo del enunciado, como en el móvil (lo hecho, en su propio renglón, entre «Leer en el temario» y
+   «Practicar»), y el enunciado, a todo el ancho. Mientras la lista no tiene todo su ancho (56rem, desde 60rem de
+   pantalla), las columnas de «Leer», de lo hecho y de «Practicar» (apartado 3) le comen el enunciado: el tema 8 de
+   SIAL, en 11 renglones a 768 px con progreso (282 px) y a 704 sin él (333 px); en la rejilla de 60rem, en 7 y en 6.
+   El mismo modo en todas las listas de la página, sin depender de cuál lleve progreso. */
+@media (min-width:44rem) and (max-width:59.99rem){
+  .t-parte .t-temas:not(.t-sims) li>.t-tit{grid-column:2/-1}
+  .t-parte .t-temas:not(.t-sims) li>.t-acc,.t-parte .t-temas:not(.t-sims) li>.t-acc.t-pendiente{display:flex;flex-wrap:wrap;
+    align-items:baseline;gap:.35rem 1.25rem;white-space:normal;grid-column:2/-1;grid-row:2;align-self:auto}
+  .t-parte .t-temas:not(.t-sims) .t-acc a{white-space:nowrap}
+  .t-parte .t-temas:not(.t-sims) .t-acc a+a{margin-left:0}
+  .t-parte .t-temas.t-con-hecho:not(.t-sims) .t-hecho{flex-direction:row;align-items:baseline;gap:.2rem .4rem;margin:0;flex-basis:100%}
+  .t-parte .t-temas.t-con-hecho:not(.t-sims) .t-hechas::before{content:"·"}
 }
 
-/* Temario: una página por bloque y subescala */
-.t-elige{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
-.t-elige small{color:var(--gris)}
-ul.t-elige:not(.t-subescalas ul){margin:1rem 0 2rem;display:grid;gap:.6rem}
-.t-bajar{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--teja);padding:.9rem 1rem;margin:1rem 0 1.5rem;line-height:1.6}
-.t-bajar small{color:var(--gris)}
-.t-huella{font-size:.75rem;overflow-wrap:anywhere}
-ol.t-temas{list-style:none}
-.t-temas li.t-prelim{background:var(--papel)}
-.t-prelim small{color:var(--gris);white-space:nowrap}
-.t-grupos{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:.75rem}
-.t-grupos>li{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:.6rem 1rem}
-.t-grupos>li.g-propio{border-left-color:var(--teja)}
-.t-tipo{margin:0 0 .3rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
-.t-grupo{list-style:none;margin:0;padding:0}
-.t-grupo li{margin:.15rem 0;line-height:1.4}
-.t-sub{display:inline-block;min-width:2.8rem;font-weight:700;color:var(--azul)}
-.t-grupo .t-n{font-weight:700;margin-right:.35rem}
-.t-ruta{color:var(--gris);margin:0}
-.t-enun{margin:0 0 .25rem;line-height:1.4;font-weight:600}
-.t-nums{margin:0 0 .25rem;font-size:.95rem}
+/* ===== 9. Tu progreso: archivo, código QR y la página de cargar ===== */
+.t-tu-progreso [hidden],.t-importar [hidden]{display:none!important}
+.t-tu-progreso .t-acciones{margin-top:.5rem}
+.t-tu-progreso .t-resumen:focus{outline:none}
+.t-respuesta{background:var(--papel);border:1px solid var(--linea);border-top-color:var(--acento);padding:.25rem 1.1rem .8rem;margin:1rem 0}
+.t-respuesta:focus,.t-importar p[tabindex="-1"]:focus{outline:none}
+.t-respuesta .t-acciones{margin-top:.6rem}
+.t-error{color:var(--error)}
+.t-hecho-msg{font-weight:700}
+/* El código, en blanco y negro puros, siempre (también en oscuro): así lo lee la cámara */
+.t-qr-marco{display:inline-block;margin:.75rem 0 .25rem;padding:0;line-height:0;background:#fff;border:1px solid var(--linea);max-width:100%}
+canvas.t-qr{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+
+/* ===== 10. Colores forzados e impresión ===== */
+@media (forced-colors:active){
+  .t-op[aria-pressed="true"],.t-op.t-bien,.t-op.t-mal{border:3px solid Highlight}
+  .t-op:focus-visible{outline:3px solid CanvasText;outline-offset:2px}
+  .t-saltos a,.t-cambia a,.t-sec,.t-borrar,.t-sec-enlace,.t-acciones .t-volver{border:2px solid ButtonText}
+  .t-barra{border:2px solid CanvasText}
+  .t-casilla{border:1px solid ButtonText}
+  .t-c-blanco{border-style:dashed}
+  .t-casilla[aria-current="step"]{border:3px solid Highlight}
+  .t-cifra{text-decoration:underline}
+  .t-prelim .t-n::before{forced-color-adjust:none}
+}
+@media print{
+  .t-barra,.t-marcador,.t-acciones,.t-pie-test,.t-saltos,.t-panel,.t-tu-progreso,.t-guardar{display:none}
+  .t-pregunta{break-inside:avoid}
+  /* Notas de pocas líneas: enteras en una hoja (Chrome no respeta aquí «widows») */
+  .t-nota{break-inside:avoid}
+  .t-indice li:target{background:none;box-shadow:none}
+  .t-cambia a{border:0;padding:0;text-decoration:underline}
+  .t-bajar{background:none}
+  .t-bajar .boton{display:inline;background:none;border:0;color:#1F1B16;padding:0;font:inherit;text-decoration:underline}
+  .t-huella summary{display:none}
+  /* En papel, la huella desplegada (donde el navegador lo admite) */
+  .t-huella::details-content{content-visibility:visible;display:block}
+}
