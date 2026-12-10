@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Intervención local · Web personal de José Luis Buendía Alférez, interventor de Administración local · No es la web de ninguna Administración ni habla en su nombre</title>
 <meta name="description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta name="author" content="José Luis Buendía Alférez">
 <link rel="stylesheet" href="estilos/estilo.css">
+<script src="estilos/app.js" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <meta property="og:title" content="Intervención local">
 <meta property="og:description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta property="og:site_name" content="Intervención local · Web personal de José Luis Buendía Alférez">
@@ -23,38 +27,66 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="franja-id"><div class="marco"><p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p></div></div>
 <header class="cabecera"><div class="marco">
-<a class="marca" href="./">Intervención local</a>
-<p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p>
-<nav class="navegacion" aria-label="Principal"><a href="./" aria-current="page">Inicio</a><a href="publicaciones/">Publicaciones</a><a href="documentos/">Documentos</a><a href="temas/">Temas</a><a href="temario/">Temario</a><a href="tests/">Tests</a><a href="sobre-mi/">Sobre mí</a></nav>
+<a class="marca" href="./"><span class="sello" aria-hidden="true"></span>Intervención local</a>
+<nav class="navegacion" aria-label="Principal"><a href="./" aria-current="page">Inicio</a><a href="temario/">Temario</a><a href="tests/">Tests</a><a href="publicaciones/">Publicaciones</a><a href="documentos/">Documentos</a><a href="temas/">Materias</a><a href="sobre-mi/">Sobre mí</a></nav>
 </div></header>
-<main id="contenido"><div class="marco">
-<section class="portada">
+<main id="contenido" class="ancho"><div class="marco">
+<section class="heroe">
+<div class="heroe-texto">
 <p class="antetitulo">Web personal de José Luis Buendía Alférez</p>
 <h1>Intervención local</h1>
-<p class="lema">Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local.</p>
+<p class="lema">Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local.</p>
+<p class="heroe-botones"><a class="boton" href="publicaciones/">Publicaciones</a> <a class="mas" href="#oposicion">Temario y tests</a></p>
+<p class="estado">Última publicación: <time datetime="2026-11-10">10 de noviembre de 2026</time> · Temario: 2 bloques, normas vigentes a <time datetime="2026-12-07">7 de diciembre de 2026</time> · Tests: versión de <time datetime="2026-12-05">5 de diciembre de 2026</time></p>
+</div>
+<figure class="heroe-img"><picture><source media="(min-width: 60rem)" srcset="img/ilustracion-portada43-720.webp 720w, img/ilustracion-portada43-1440.webp 1440w" sizes="34rem" width="1440" height="1080"><img class="ilustracion ilustracion--estampa" src="img/ilustracion-portada-720.webp" srcset="img/ilustracion-portada-720.webp 720w, img/ilustracion-portada-1440.webp 1440w" sizes="100vw" width="1440" height="500" alt="Grabado de 1765: la plaza del Mercado de Delft y su ayuntamiento, con paseantes y carruajes." decoding="async"></picture></figure>
 </section>
-<h2 class="rotulo">Lo último</h2>
+<section class="bloque"><h2 class="rotulo">Publicaciones</h2>
 <article class="destacada">
-<a href="publicaciones/2026-11-10-novedades/" aria-hidden="true" tabindex="-1"><img src="img/2026-11-10-novedades-720.webp" srcset="img/2026-11-10-novedades-720.webp 720w, img/2026-11-10-novedades-1080.webp 1080w" sizes="(min-width: 44rem) 240px, 208px" width="720" height="900" alt=""></a>
-<div>
-<p class="fecha">10 de noviembre de 2026 · Novedades</p>
-<h3><a href="publicaciones/2026-11-10-novedades/">NOVEDADES PARA LA INTERVENCIÓN LOCAL · NOVIEMBRE 2026</a></h3>
-<p>Seis novedades de estas semanas para tener a mano.</p>
+<a class="dest-img" href="publicaciones/2026-11-10-novedades/" aria-hidden="true" tabindex="-1"><img src="img/2026-11-10-novedades-720.webp" srcset="img/2026-11-10-novedades-720.webp 720w, img/2026-11-10-novedades-1080.webp 1080w" sizes="(min-width: 44rem) 288px, 224px" width="720" height="900" alt=""></a>
+<div class="dest-txt">
+<p class="fecha"><time datetime="2026-11-10">10 de noviembre de 2026</time> · Novedades</p>
+<h3><a href="publicaciones/2026-11-10-novedades/">NOVEDADES PARA LA INTERVENCIÓN LOCAL · NOVIEMBRE 2026</a></h3>
+<p class="dest-entradilla">Seis novedades de estas semanas para tener a mano.</p>
+<ol class="dest-puntos" role="list"><li><span class="n">1</span><span>La cuenta general, antes de cambiar de puesto.</span></li><li><span class="n">2</span><span>Sube el techo de coste de los préstamos.</span></li><li><span class="n">3</span><span>El deber de reparo también se exige en vía penal.</span></li><li><span class="n">4</span><span>Asistencias casi diarias y similares: retribución encubierta.</span></li><li><span class="n">5</span><span>El informe del <span class="nw">art. 54</span> TRLRHL sigue vivo.</span></li></ol>
+<p><a class="mas" href="publicaciones/2026-11-10-novedades/">Leer la publicación</a></p>
 </div>
 </article>
-<h2 class="rotulo">Temario de la oposición</h2>
-<p>El temario de Intervención-Tesorería, Secretaría y Secretaría-Intervención, por bloques de temas, con una página y un PDF por subescala.</p>
-<p><a class="boton" href="temario/">Ir al temario</a></p>
-<h2 class="rotulo">Tests de la oposición</h2>
-<p>5.490 preguntas tipo test distintas, en baterías por tema y 121 simulacros del primer ejercicio, de Intervención-Tesorería, Secretaría-Intervención y Secretaría, para practicar aquí con corrección al momento o descargar en PDF.</p>
-<p><a class="boton" href="tests/">Ir a los tests</a></p>
-<h2 class="rotulo">Temas</h2>
-<ul class="temas"><li><a href="temas/#funcion-interventora">Función interventora</a></li><li><a href="temas/#control-financiero">Control financiero</a></li><li><a href="temas/#responsabilidad-contable">Responsabilidad contable</a></li><li><a href="temas/#contratacion">Contratación</a></li><li><a href="temas/#subvenciones">Subvenciones</a></li><li><a href="temas/#tesoreria">Tesorería</a></li></ul>
+
+<p class="ver-todo"><a class="mas" href="publicaciones/">Todas las publicaciones</a></p></section>
+<section class="bloque"><h2 class="rotulo">Por materia</h2>
+<p class="bloque-intro">Cada punto publicado, ordenado por materia.</p>
+<ul class="temas" role="list"><li><a href="temas/#funcion-interventora">Función interventora <span class="cuenta">1</span></a></li><li><a href="temas/#control-financiero">Control financiero <span class="cuenta">1</span></a></li><li><a href="temas/#responsabilidad-contable">Responsabilidad contable <span class="cuenta">1</span></a></li><li><a href="temas/#contratacion">Contratación <span class="cuenta">1</span></a></li><li><a href="temas/#subvenciones">Subvenciones</a></li><li><a href="temas/#tesoreria">Tesorería <span class="cuenta">1</span></a></li></ul></section>
+<section class="bloque" id="oposicion"><h2 class="rotulo">Para la oposición</h2>
+<div class="rejilla-2"><a class="ts ts-temario" href="temario/">
+<img class="ilustracion ilustracion--estampa" src="img/ilustracion-temario-banda-720.webp" srcset="img/ilustracion-temario-banda-720.webp 720w, img/ilustracion-temario-banda-1440.webp 1440w" sizes="(min-width: 72rem) 33rem, (min-width: 44rem) 46vw, 100vw" width="1440" height="480" alt="" loading="lazy" decoding="async">
+<span class="ts-txt"><span class="ts-kicker">Temario</span>
+<span class="ts-tit">El temario, por bloques</span>
+<span class="ts-desc">Intervención-Tesorería, Secretaría-Intervención y Secretaría: una página y un PDF por bloque y subescala.</span>
+<span class="ts-dato">2 bloques publicados · 3 subescalas</span>
+<span class="mas">Ir al temario</span></span></a>
+<a class="ts ts-tests" href="tests/">
+<img class="ilustracion ilustracion--estampa" src="img/ilustracion-tests-banda-720.webp" srcset="img/ilustracion-tests-banda-720.webp 720w, img/ilustracion-tests-banda-1314.webp 1314w" sizes="(min-width: 72rem) 33rem, (min-width: 44rem) 46vw, 100vw" width="1314" height="438" alt="" loading="lazy" decoding="async">
+<span class="ts-txt"><span class="ts-kicker">Tests</span>
+<span class="ts-tit">Tests por tema y simulacros</span>
+<span class="ts-desc">Del primer ejercicio, con la respuesta y su fundamento; aquí o en PDF.</span>
+<span class="ts-dato">5.490 preguntas · 121 simulacros</span>
+<span class="mas">Ir a los tests</span></span></a></div></section>
+<section class="bloque autor">
+<img src="img/web-retrato-480.webp" width="240" height="240" alt="Retrato de José Luis Buendía Alférez" loading="lazy">
+<div><p class="ts-kicker">Quién escribe</p><p class="nombre">José Luis Buendía Alférez</p>
+<p>Interventor de Administración local. Escribo aquí a título personal sobre el control interno, el presupuesto, la contabilidad y la tesorería de las entidades locales.</p>
+<p><a class="mas" href="sobre-mi/">Sobre mí</a></p></div></section>
 </div></main>
-<footer class="pie"><div class="marco">
-<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p>
-<p><a href="aviso-legal/">Aviso legal</a> · <a href="privacidad/">Privacidad</a> · Sin cookies ni seguimiento.</p>
+<footer class="pie"><div class="marco pie-rejilla">
+<div><p class="pie-marca"><span class="sello" aria-hidden="true"></span>Intervención local</p>
+<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p></div>
+<nav aria-label="Secciones"><p class="pie-tit">Secciones</p><a href="temario/">Temario</a><a href="tests/">Tests</a><a href="publicaciones/">Publicaciones</a><a href="documentos/">Documentos</a><a href="temas/">Materias</a></nav>
+<div><p class="pie-tit">La web</p><a href="sobre-mi/">Sobre mí</a><a href="aviso-legal/">Aviso legal</a><a href="privacidad/">Privacidad</a>
+<p class="pie-nota">Sin cookies ni seguimiento.</p></div>
+<div class="pie-copia" hidden></div>
 <p class="solo-impresion">https://www.intervencionlocal.es/</p>
 </div></footer>
 </body>

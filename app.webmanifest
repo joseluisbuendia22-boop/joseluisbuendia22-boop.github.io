@@ -1,0 +1,33 @@
+{
+ "name": "Intervención local",
+ "short_name": "Intervención",
+ "description": "Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.",
+ "lang": "es",
+ "dir": "ltr",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "minimal-ui",
+ "background_color": "#F6F1E7",
+ "theme_color": "#151A24",
+ "icons": [
+  {
+   "src": "img/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icono-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>No encontrada · Intervención local · Web personal de José Luis Buendía Alférez</title>
 <meta name="description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta name="author" content="José Luis Buendía Alférez">
 <link rel="stylesheet" href="/estilos/estilo.css">
+<script src="/estilos/app.js" defer></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
 <meta property="og:title" content="No encontrada">
 <meta property="og:description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta property="og:site_name" content="Intervención local · Web personal de José Luis Buendía Alférez">
@@ -23,17 +27,23 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="franja-id"><div class="marco"><p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p></div></div>
 <header class="cabecera"><div class="marco">
-<a class="marca" href="/">Intervención local</a>
-<p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p>
-<nav class="navegacion" aria-label="Principal"><a href="/">Inicio</a><a href="/publicaciones/">Publicaciones</a><a href="/documentos/">Documentos</a><a href="/temas/">Temas</a><a href="/temario/">Temario</a><a href="/tests/">Tests</a><a href="/sobre-mi/">Sobre mí</a></nav>
+<a class="marca" href="/"><span class="sello" aria-hidden="true"></span>Intervención local</a>
+<nav class="navegacion" aria-label="Principal"><a href="/">Inicio</a><a href="/temario/">Temario</a><a href="/tests/">Tests</a><a href="/publicaciones/">Publicaciones</a><a href="/documentos/">Documentos</a><a href="/temas/">Materias</a><a href="/sobre-mi/">Sobre mí</a></nav>
 </div></header>
 <main id="contenido"><div class="marco">
-<div class="fijo"><h1>No está aquí</h1><p>Esa dirección no existe. Puedes ir a las <a href="/publicaciones/">publicaciones</a>.</p></div>
+<header class="cab-pag cab-pag--img"><div class="cab-txt"><p class="antetitulo">Error 404</p>
+<h1>No está aquí</h1>
+<p class="entradilla">Esa dirección no existe o ha cambiado.</p><p>Puedes ir al <a href="/">inicio</a>, a las <a href="/publicaciones/">publicaciones</a>, al <a href="/temario/">temario</a> o a los <a href="/tests/">tests</a>.</p></div><figure class="cab-img cab-img--objeto"><img class="ilustracion ilustracion--trazo" src="/img/ilustracion-error-360.webp" srcset="/img/ilustracion-error-360.webp 360w, /img/ilustracion-error-720.webp 720w" sizes="(min-width: 60rem) 8.5rem, 5rem" width="720" height="969" alt="Grabado de 1787: una cómoda con el hueco de arriba vacío y, debajo, uno de sus cajones sacado y vacío." decoding="async"></figure></header>
 </div></main>
-<footer class="pie"><div class="marco">
-<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p>
-<p><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · Sin cookies ni seguimiento.</p>
+<footer class="pie"><div class="marco pie-rejilla">
+<div><p class="pie-marca"><span class="sello" aria-hidden="true"></span>Intervención local</p>
+<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p></div>
+<nav aria-label="Secciones"><p class="pie-tit">Secciones</p><a href="/temario/">Temario</a><a href="/tests/">Tests</a><a href="/publicaciones/">Publicaciones</a><a href="/documentos/">Documentos</a><a href="/temas/">Materias</a></nav>
+<div><p class="pie-tit">La web</p><a href="/sobre-mi/">Sobre mí</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a>
+<p class="pie-nota">Sin cookies ni seguimiento.</p></div>
+<div class="pie-copia" hidden></div>
 <p class="solo-impresion">https://www.intervencionlocal.es/404.html</p>
 </div></footer>
 </body>
