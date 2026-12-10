@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Temario · Intervención local · Web personal de José Luis Buendía Alférez</title>
-<meta name="description" content="Temario de la oposición de habilitación nacional, por bloques, con una página y un PDF por subescala. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
+<meta name="description" content="Temario de la oposición de habilitación nacional, por bloques, con una página y un PDF por bloque y subescala. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta name="author" content="José Luis Buendía Alférez">
 <link rel="stylesheet" href="../estilos/estilo.css">
+<script src="../estilos/app.js" defer></script>
 <link rel="stylesheet" href="../tests/tests.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../app.webmanifest">
+<link rel="apple-touch-icon" href="../img/icono-180.png">
 <meta property="og:title" content="Temario">
-<meta property="og:description" content="Temario de la oposición de habilitación nacional, por bloques, con una página y un PDF por subescala. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
+<meta property="og:description" content="Temario de la oposición de habilitación nacional, por bloques, con una página y un PDF por bloque y subescala. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta property="og:site_name" content="Intervención local · Web personal de José Luis Buendía Alférez">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.intervencionlocal.es/temario/">
@@ -24,28 +28,32 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="franja-id"><div class="marco"><p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p></div></div>
 <header class="cabecera"><div class="marco">
-<a class="marca" href="../">Intervención local</a>
-<p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p>
-<nav class="navegacion" aria-label="Principal"><a href=".././">Inicio</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/">Temas</a><a href="../temario/" aria-current="page">Temario</a><a href="../tests/">Tests</a><a href="../sobre-mi/">Sobre mí</a></nav>
+<a class="marca" href="../"><span class="sello" aria-hidden="true"></span>Intervención local</a>
+<nav class="navegacion" aria-label="Principal"><a href=".././">Inicio</a><a href="../temario/" aria-current="page">Temario</a><a href="../tests/">Tests</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/">Materias</a><a href="../sobre-mi/">Sobre mí</a></nav>
 </div></header>
 <main id="contenido"><div class="marco">
-<div class="fijo"><h1>Temario</h1>
-<p class="entradilla">El temario de la oposición a la Escala de funcionarios de Administración local con habilitación
-de carácter nacional, de elaboración propia: Intervención-Tesorería, Secretaría y Secretaría-Intervención, según el
+<header class="cab-pag cab-pag--img"><div class="cab-txt"><p class="antetitulo">De elaboración propia</p>
+<h1>Temario</h1>
+<p class="entradilla">El temario de la oposición a la Escala de funcionarios de Administración local con habilitación
+de carácter nacional, de elaboración propia: Intervención-Tesorería, Secretaría-Intervención y Secretaría, según el
 programa de las convocatorias de 2025.</p>
-<p>Va por bloques de temas. Cada bloque tiene una página por subescala, que explica lo que contiene y termina con su
-PDF.</p>
-</div>
+<p>Va por bloques de temas. Cada bloque tiene una página por subescala, que explica lo que contiene y termina con su
+PDF.</p></div><figure class="cab-img cab-img--vista"><picture><source media="(min-width: 60rem)" srcset="../img/ilustracion-temario-720.webp 720w, ../img/ilustracion-temario-1440.webp 1440w" sizes="(min-width: 72rem) 27rem, 30vw" width="1440" height="960"><img class="ilustracion ilustracion--estampa" src="../img/ilustracion-temario-banda-720.webp" srcset="../img/ilustracion-temario-banda-720.webp 720w, ../img/ilustracion-temario-banda-1440.webp 1440w" sizes="100vw" width="1440" height="480" alt="Grabado: la gran sala que Boullée proyectó en 1785 para la Biblioteca del Rey, con su bóveda de casetones y los libros en gradas a los dos lados." decoding="async"></picture></figure></header>
 <h2 class="rotulo">Bloques</h2>
-<ul class="t-subescalas">
-<li><h3>Bloque 1. Estado y poderes</h3><ul class="t-elige"><li><a href="01-estado-y-poderes/ital/">Intervención-Tesorería (ITAL)</a> <small>temas 1 a 11</small></li><li><a href="01-estado-y-poderes/seal/">Secretaría (SEAL)</a> <small>temas 1 a 11</small></li><li><a href="01-estado-y-poderes/sial/">Secretaría-Intervención (SIAL)</a> <small>temas 1 a 9</small></li></ul></li>
+<ul class="t-subescalas t-temario" role="list">
+<li><h3><a href="01-estado-y-poderes/">Bloque 1 · Estado y poderes</a></h3><ul class="t-elige" role="list"><li><a href="01-estado-y-poderes/ital/">Intervención-Tesorería (ITAL)</a> <small>temas 1 a 11</small></li><li><a href="01-estado-y-poderes/sial/">Secretaría-Intervención (SIAL)</a> <small>temas 1 a 9</small></li><li><a href="01-estado-y-poderes/seal/">Secretaría (SEAL)</a> <small>temas 1 a 11</small></li></ul></li><li><h3><a href="02-la-administracion-y-sus-marcos/">Bloque 2 · La Administración y sus marcos · Dogmática del Derecho administrativo</a></h3><ul class="t-elige" role="list"><li><a href="02-la-administracion-y-sus-marcos/ital/">Intervención-Tesorería (ITAL)</a> <small>temas 12 a 23</small></li><li><a href="02-la-administracion-y-sus-marcos/sial/">Secretaría-Intervención (SIAL)</a> <small>temas 10 a 21</small></li><li><a href="02-la-administracion-y-sus-marcos/seal/">Secretaría (SEAL)</a> <small>temas 12 a 23</small></li></ul></li>
 </ul>
-<p class="t-nota">Para practicar con preguntas tipo test, están los <a href="../tests/">tests</a>.</p>
+<p class="t-nota">Tests por tema, en cada subescala: <a href="../tests/ital/#general">Intervención-Tesorería (ITAL)</a> · <a href="../tests/sial/#general">Secretaría-Intervención (SIAL)</a> · <a href="../tests/seal/#general">Secretaría (SEAL)</a>.</p>
 </div></main>
-<footer class="pie"><div class="marco">
-<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p>
-<p><a href="../aviso-legal/">Aviso legal</a> · <a href="../privacidad/">Privacidad</a> · Sin cookies ni seguimiento.</p>
+<footer class="pie"><div class="marco pie-rejilla">
+<div><p class="pie-marca"><span class="sello" aria-hidden="true"></span>Intervención local</p>
+<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p></div>
+<nav aria-label="Secciones"><p class="pie-tit">Secciones</p><a href="../temario/">Temario</a><a href="../tests/">Tests</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/">Materias</a></nav>
+<div><p class="pie-tit">La web</p><a href="../sobre-mi/">Sobre mí</a><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a>
+<p class="pie-nota">Sin cookies ni seguimiento.</p></div>
+<div class="pie-copia" hidden></div>
 <p class="solo-impresion">https://www.intervencionlocal.es/temario/</p>
 </div></footer>
 </body>
