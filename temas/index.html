@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Temas · Intervención local · Web personal de José Luis Buendía Alférez</title>
+<title>Materias · Intervención local · Web personal de José Luis Buendía Alférez</title>
 <meta name="description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta name="author" content="José Luis Buendía Alférez">
 <link rel="stylesheet" href="../estilos/estilo.css">
+<script src="../estilos/app.js" defer></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Temas">
+<link rel="manifest" href="../app.webmanifest">
+<link rel="apple-touch-icon" href="../img/icono-180.png">
+<meta property="og:title" content="Materias">
 <meta property="og:description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta property="og:site_name" content="Intervención local · Web personal de José Luis Buendía Alférez">
 <meta property="og:type" content="article">
@@ -18,35 +22,41 @@
 <meta property="og:image" content="https://www.intervencionlocal.es/img/tarjeta-inicio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Temas · Intervención local">
+<meta property="og:image:alt" content="Materias · Intervención local">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="franja-id"><div class="marco"><p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p></div></div>
 <header class="cabecera"><div class="marco">
-<a class="marca" href="../">Intervención local</a>
-<p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p>
-<nav class="navegacion" aria-label="Principal"><a href=".././">Inicio</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/" aria-current="page">Temas</a><a href="../temario/">Temario</a><a href="../tests/">Tests</a><a href="../sobre-mi/">Sobre mí</a></nav>
+<a class="marca" href="../"><span class="sello" aria-hidden="true"></span>Intervención local</a>
+<nav class="navegacion" aria-label="Principal"><a href=".././">Inicio</a><a href="../temario/">Temario</a><a href="../tests/">Tests</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/" aria-current="page">Materias</a><a href="../sobre-mi/">Sobre mí</a></nav>
 </div></header>
 <main id="contenido"><div class="marco">
-<div class="fijo"><h1>Temas</h1></div>
-<ul class="temas"><li><a href="#funcion-interventora">Función interventora</a></li><li><a href="#control-financiero">Control financiero</a></li><li><a href="#responsabilidad-contable">Responsabilidad contable</a></li><li><a href="#contratacion">Contratación</a></li><li><a href="#subvenciones">Subvenciones</a></li><li><a href="#tesoreria">Tesorería</a></li></ul>
+<header class="cab-pag cab-pag--img"><div class="cab-txt"><p class="antetitulo">Normativa · Jurisprudencia · Doctrina</p>
+<h1>Materias</h1>
+</div><figure class="cab-img cab-img--objeto"><img class="ilustracion ilustracion--trazo" src="../img/ilustracion-materias-360.webp" srcset="../img/ilustracion-materias-360.webp 360w, ../img/ilustracion-materias-720.webp 720w" sizes="(min-width: 60rem) 7.5rem, 4.5rem" width="720" height="1104" alt="Grabado: un mueble de dieciséis cajones iguales, en dos columnas, sobre un cuerpo bajo de dos puertas." decoding="async"></figure></header>
+<ul class="temas" role="list"><li><a href="#funcion-interventora">Función interventora <span class="cuenta">1</span></a></li><li><a href="#control-financiero">Control financiero <span class="cuenta">1</span></a></li><li><a href="#responsabilidad-contable">Responsabilidad contable <span class="cuenta">1</span></a></li><li><a href="#contratacion">Contratación <span class="cuenta">1</span></a></li><li><a href="#subvenciones">Subvenciones</a></li><li><a href="#tesoreria">Tesorería <span class="cuenta">1</span></a></li></ul>
 <section class="tema" id="funcion-interventora"><h2 class="rotulo">Función interventora</h2>
-<ul class="apuntes"><li><a href="../publicaciones/2026-11-10-novedades/#punto-3">El deber de reparo también se exige en vía penal.</a><small>TRIBUNAL SUPREMO · Sala 2.ª, STS 531/2026, de 16/09 · 10 de noviembre de 2026</small></li></ul></section>
+<ul class="apuntes" role="list"><li><p class="fecha"><time datetime="2026-11-10">10 de noviembre de 2026</time> · Novedades</p><a href="../publicaciones/2026-11-10-novedades/#punto-3">El deber de reparo también se exige en vía penal.</a><small>TRIBUNAL SUPREMO · Sala 2.ª, <span class="nw">STS 531/2026, de 16/09</span></small></li></ul></section>
 <section class="tema" id="control-financiero"><h2 class="rotulo">Control financiero</h2>
-<ul class="apuntes"><li><a href="../publicaciones/2026-11-10-novedades/#punto-5">El informe del art. 54 TRLRHL sigue vivo.</a><small>IGAE · Informe de 27/10/2026, consulta de COSITAL · 10 de noviembre de 2026</small></li></ul></section>
+<ul class="apuntes" role="list"><li><p class="fecha"><time datetime="2026-11-10">10 de noviembre de 2026</time> · Novedades</p><a href="../publicaciones/2026-11-10-novedades/#punto-5">El informe del <span class="nw">art. 54</span> TRLRHL sigue vivo.</a><small>IGAE · Informe de <span class="nw">27/10/2026</span>, consulta de COSITAL</small></li></ul></section>
 <section class="tema" id="responsabilidad-contable"><h2 class="rotulo">Responsabilidad contable</h2>
-<ul class="apuntes"><li><a href="../publicaciones/2026-11-10-novedades/#punto-4">Asistencias casi diarias y similares: retribución encubierta.</a><small>TRIBUNAL DE CUENTAS · Sala de Justicia, SSJ 10/2026, de 8/10 (no firme) · 10 de noviembre de 2026</small></li></ul></section>
+<ul class="apuntes" role="list"><li><p class="fecha"><time datetime="2026-11-10">10 de noviembre de 2026</time> · Novedades</p><a href="../publicaciones/2026-11-10-novedades/#punto-4">Asistencias casi diarias y similares: retribución encubierta.</a><small>TRIBUNAL DE CUENTAS · Sala de Justicia, <span class="nw">SSJ 10/2026, de 8/10</span> <span class="firmeza"><span class="nw">(no firme)</span></span></small></li></ul></section>
 <section class="tema" id="contratacion"><h2 class="rotulo">Contratación</h2>
-<ul class="apuntes"><li><a href="../publicaciones/2026-11-10-novedades/#punto-6">La IA de uso general no entra por la DA 9.ª LCSP.</a><small>JCCPE · Informe 24/2026, de 22/10 · 10 de noviembre de 2026</small></li></ul></section>
+<ul class="apuntes" role="list"><li><p class="fecha"><time datetime="2026-11-10">10 de noviembre de 2026</time> · Novedades</p><a href="../publicaciones/2026-11-10-novedades/#punto-6">La IA de uso general no entra por la <span class="nw">DA 9.ª</span> LCSP.</a><small>JCCPE · <span class="nw">Informe 24/2026, de 22/10</span></small></li></ul></section>
 <section class="tema" id="subvenciones"><h2 class="rotulo">Subvenciones</h2>
-<p class="vacio">Aún no hay nada en este tema.</p></section>
+<p class="vacio">Aún no hay nada en esta materia.</p></section>
 <section class="tema" id="tesoreria"><h2 class="rotulo">Tesorería</h2>
-<ul class="apuntes"><li><a href="../publicaciones/2026-11-10-novedades/#punto-2">Sube el techo de coste de los préstamos.</a><small>PRUDENCIA FINANCIERA · Secretaría General del Tesoro, Resolución de 9/10/2026 (BOE 15/10) · 10 de noviembre de 2026</small></li></ul></section>
+<ul class="apuntes" role="list"><li><p class="fecha"><time datetime="2026-11-10">10 de noviembre de 2026</time> · Novedades</p><a href="../publicaciones/2026-11-10-novedades/#punto-2">Sube el techo de coste de los préstamos.</a><small>PRUDENCIA FINANCIERA · Secretaría General del Tesoro, Resolución de <span class="nw">9/10/2026</span> (BOE 15/10)</small></li></ul></section>
 </div></main>
-<footer class="pie"><div class="marco">
-<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p>
-<p><a href="../aviso-legal/">Aviso legal</a> · <a href="../privacidad/">Privacidad</a> · Sin cookies ni seguimiento.</p>
+<footer class="pie"><div class="marco pie-rejilla">
+<div><p class="pie-marca"><span class="sello" aria-hidden="true"></span>Intervención local</p>
+<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p></div>
+<nav aria-label="Secciones"><p class="pie-tit">Secciones</p><a href="../temario/">Temario</a><a href="../tests/">Tests</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/">Materias</a></nav>
+<div><p class="pie-tit">La web</p><a href="../sobre-mi/">Sobre mí</a><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a>
+<p class="pie-nota">Sin cookies ni seguimiento.</p></div>
+<div class="pie-copia" hidden></div>
 <p class="solo-impresion">https://www.intervencionlocal.es/temas/</p>
 </div></footer>
 </body>
