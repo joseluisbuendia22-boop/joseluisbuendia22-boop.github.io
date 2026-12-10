@@ -1,158 +1,558 @@
-@font-face{font-family:"Bebas Neue";src:url("fuentes/BebasNeue-Regular.woff2") format("woff2");font-display:swap}
+@charset "utf-8";
+/* Hoja de estilos de toda la web. Dirección «Editorial clásica» (aprobada el 09/12/2026), con los injertos
+   aprobados: como un buen libro o una revista jurídica impresa. Una sola serifa del sistema (no se descarga ninguna
+   letra), titulares en redonda y en tipo oración, versalitas para rótulos, menú, fechas y botones principales,
+   cifras elzevirianas en el texto y de caja alta donde se comparan números o en los identificadores jurídicos,
+   papel marfil, filetes finos en vez de barras y un único acento, un teja hondo, para lo activo y los números.
+   Los tests y el temario añaden tests/tests.css, que usa estas mismas variables.
+   Contrastes de cada par de colores, claro y oscuro: contraste.py (escribe oscuro.txt).
+   El modo oscuro es solo de pantalla («screen and»): en papel, la hoja es siempre la clara, se imprima desde donde
+   se imprima. */
 
+/* ===== 1. Variables, por función ===== */
 :root{
-  --marfil:#F3F4F2;--papel:#FAFAF8;--tinta:#151A24;--teja:#C2330F;--azul:#1D3FB8;
-  --gris:#565C6B;--linea:#D5D7D2;--borde:#8E938B;
-  --titular:"Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;
-  --texto:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serifa:ui-serif,"Iowan Old Style","New York",Palatino,"Palatino Linotype",Georgia,"Times New Roman",serif;
-  color-scheme:light;
+  color-scheme:light dark;
+  --fondo:#F6F1E7;          /* la página: marfil */
+  --papel:#FBF8F2;          /* las cajas que informan: fuente, descarga, pregunta */
+  --hondo:#EEE7DA;          /* papel más hondo: el pie y el paspartú de los carteles */
+  --tinta:#1F1B16;          /* el texto */
+  --gris:#5C554B;           /* texto secundario: fechas, migas, notas, metadatos */
+  --acento:#8B3323;         /* teja hondo: lo activo y los números */
+  --enlace:#1F1B16;         /* los enlaces van en tinta… */
+  --subraya:#8B3323;        /* …con el subrayado fino en el acento */
+  --linea:#DCD2C1;          /* filete fino (adorno, sin umbral) */
+  --filete:#1F1B16;         /* filete de tinta: cabecera, rótulos, pie */
+  --borde:#8C8273;          /* borde de los controles: 3:1 sobre el fondo y el papel */
+  --resalte:#F0E2D2;        /* el punto o el tema al que se llega; la opción marcada */
+  --marca:#F1DF9F;          /* <mark> y el aviso de copia sin conexión */
+  --boton:#1F1B16;--boton-txt:#FBF8F2;
+  --bien:#2D6A3B;--bien-fondo:#E5EEDF;        /* acierto: verde propio, no el acento */
+  --error:#A51D2D;--error-fondo:#F8E1E1;      /* fallo: rojo propio, no el acento */
+  /* Las dos franjas de arriba conservan su letra y sus colores de siempre */
+  --franja-vista:#C2330F;--franja-vista-txt:#FFFFFF;
+  --franja-id:#151A24;--franja-id-txt:#A7ADB9;
+  /* El papel y la tinta de las ilustraciones (PAPEL y TINTA de ilustraciones.py): no cambian en oscuro, donde las
+     estampas los apagan con su filtro (apartado 12) */
+  --lamina:#F6F1E7;--lamina-tinta:#1F1B16;
+  /* Letra: Iowan Old Style (Apple), Palatino Linotype (Windows) y Georgia como último recurso, todas con cifras
+     de estilo antiguo; la de las franjas, la del sistema */
+  --serifa:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* Escala */
+  --h-portada:clamp(2.6rem,9vw,4.6rem);
+  --h-pagina:clamp(2.2rem,6.5vw,3.4rem);
+  --h-publicacion:clamp(1.6rem,4.2vw,2.4rem);  /* en versalitas: ver «Títulos de las publicaciones» */
+  --h-seccion:1.55rem;
+  --versal:1.0625rem;       /* rótulos pequeños en versalitas */
+  --t-l:1.25rem;--t-m:.9375rem;--t-s:.875rem;--t-xs:.8125rem;
+  --lectura:38rem;          /* medida de lectura */
 }
+@media screen and (prefers-color-scheme:dark){
+  :root{--fondo:#15130F;--papel:#1C1915;--hondo:#100E0B;--tinta:#ECE5D6;--gris:#B2A997;--acento:#DB9B7F;
+    --enlace:#ECE5D6;--subraya:#DB9B7F;--linea:#39332A;--filete:#ECE5D6;--borde:#7F7666;--resalte:#2E2219;
+    --marca:#4E3F16;--boton:#ECE5D6;--boton-txt:#15130F;--bien:#8FC59B;--bien-fondo:#1A2A1D;
+    --error:#F2878F;--error-fondo:#381C1E;--franja-vista:#8E2409;--franja-id:#0A0D12}
+}
+
+/* ===== 2. Base ===== */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--marfil);color:var(--tinta);font:1.0625rem/1.6 var(--texto);overflow-wrap:break-word}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:1.0625rem/1.6 var(--serifa);overflow-wrap:break-word;
+  font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums}
+@media (min-width:44rem){body{font-size:1.15rem;line-height:1.62}}
+@media screen and (prefers-color-scheme:dark){body{-webkit-font-smoothing:antialiased}}
+::selection{background:var(--resalte);color:var(--tinta)}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--azul);text-underline-offset:.15em}
-a:hover{color:var(--teja)}
-a:focus-visible{outline:3px solid var(--teja);outline-offset:2px}
-h1,h2,h3{font-family:var(--titular);font-weight:400;line-height:1.02;letter-spacing:.01em;margin:0}
 p{margin:.6rem 0}
-mark{background:#FFE9A8;color:var(--tinta);padding:0 .2em}
+p,li{text-wrap:pretty}
+mark{background:var(--marca);color:var(--tinta);padding:0 .2em}
+.nw{white-space:nowrap}
 
-.marco{max-width:46rem;margin-inline:auto;padding-inline:1.25rem}
+/* Enlaces: en tinta, con el subrayado fino en el acento; en el acento al pasar por encima */
+a{color:var(--enlace);text-decoration-line:underline;text-decoration-color:var(--subraya);text-decoration-thickness:1px;
+  text-underline-offset:.2em;transition:color .15s ease}
+a:hover{color:var(--acento);text-decoration-color:currentColor}
+@media (prefers-reduced-motion:reduce){a,.boton{transition:none}}
+/* Foco: el mismo en toda la web */
+:is(a,button,summary,[tabindex="0"]):focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+
+/* Titulares: en serifa, redonda, peso normal y tipo oración */
+h1,h2,h3{font-family:var(--serifa);font-weight:400;line-height:1.18;letter-spacing:-.005em;margin:0;text-wrap:balance;hyphens:manual}
+h1{letter-spacing:-.015em;line-height:1.08}
+
+/* Versalitas, con poco espaciado: rótulos, antetítulos, fechas, menú, botón principal y materias. Las acciones que
+   se repiten en cada fila, los botones secundarios y las migas van en redonda. */
+.antetitulo,.ts-kicker,.ficha-tit,.indice-tit,.fuente-tit,.pie-tit,.rotulo,.rotulo-sub,.cuerpo>h2,.correccion h2,
+.fecha,.navegacion a,.boton,.mas,.temas a,.punto-cat,.apuntes small{
+  font-family:var(--serifa);font-weight:400;text-transform:none;font-variant-caps:all-small-caps;letter-spacing:.06em}
+.antetitulo,.ts-kicker,.ficha-tit,.indice-tit,.fuente-tit,.fecha{font-size:var(--versal);line-height:1.3;color:var(--gris);margin:0}
+/* Una fecha no se parte por dentro («de 2026» no queda sola en otro renglón), salvo en la columna estrecha de las
+   listas en las pantallas más pequeñas, donde no cabe entera */
+.fecha time,.estado time{white-space:nowrap}
+@media (max-width:24rem){.lista .fecha time{white-space:normal}}
+
+/* Cifras de caja alta en los identificadores jurídicos (artículos, sentencias, ECLI, recursos, BOE, FD), en las
+   cantidades y donde se comparan números; en el resto del texto, elzevirianas */
+.nw,.fuente,.punto-cat,.apuntes small,.cab-meta,.programa,.ficha p,.ts-dato,.temas .cuenta,
+.lista p,.fijo a[href^="http"]{font-variant-numeric:lining-nums}
+
+/* ===== 3. Franjas de arriba ===== */
 .saltar{position:absolute;left:-999px}
-.saltar:focus{left:.5rem;top:.5rem;background:var(--papel);padding:.5rem .75rem;z-index:2}
+.saltar:focus{left:.5rem;top:.5rem;background:var(--papel);padding:.5rem .75rem;z-index:3}
+.aviso-vista{margin:0;background:var(--franja-vista);color:var(--franja-vista-txt);font:.875rem/1.35 var(--sans);padding:.4rem 1.25rem;text-align:center}
+.franja-id{background:var(--franja-id);color:var(--franja-id-txt);font-family:var(--sans)}
+.franja-id .identidad{margin:0;padding-block:.35rem;font-size:.8125rem;line-height:1.35;color:var(--franja-id-txt)}
+/* Copia para usar sin conexión: el aviso que pone el script común cuando la página que se ve es la copia guardada */
+.aviso-copia{margin:0;background:var(--marca);color:var(--tinta);font-size:var(--t-s);line-height:1.35;padding:.45rem 1.25rem;text-align:center}
+.aviso-copia a{color:var(--tinta)}
 
-.aviso-vista{background:var(--teja);color:#fff;font-size:.875rem;line-height:1.35;padding:.4rem 1.25rem;text-align:center}
+/* ===== 4. Retícula: un solo eje, el de la marca, y una medida de lectura ===== */
+.marco{max-width:72rem;margin-inline:auto;padding-inline:1.25rem}
+@media (min-width:44rem){.marco{padding-inline:2rem}}
+main{padding-block:2rem 4.5rem}
+main.ancho{padding-top:0}
+main:not(.ancho) .marco>*{max-width:var(--lectura)}
+main:not(.ancho) .marco>.cab-pag{max-width:none}
+@media (min-width:72rem){
+  main:not(.ancho) .marco>.lista{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}
+  main:not(.ancho) .marco>.lista>li:nth-child(2){border-top:0}
+}
 
-.cabecera{border-bottom:3px solid var(--tinta)}
-.cabecera .marco{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1.5rem;padding-block:.5rem}
-.marca{font-family:var(--titular);font-size:1.75rem;line-height:1.4;color:var(--tinta);text-decoration:none;letter-spacing:.02em}
-.identidad{flex-basis:100%;margin:0 0 .15rem;font-size:.8125rem;line-height:1.35;color:var(--gris)}
-.navegacion{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .25rem;width:100%}
-.navegacion a{font-family:var(--titular);font-size:1.08rem;letter-spacing:.03em;color:var(--tinta);text-decoration:none;padding:.55rem 0;display:inline-block}
-.navegacion a[aria-current]{color:var(--teja)}
-.navegacion a:hover{color:var(--teja)}
+/* ===== 5. Cabecera y navegación ===== */
+.cabecera{background:var(--fondo);border-bottom:3px double var(--filete)}
+.cabecera .marco{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1rem .85rem}
+.marca{display:inline-flex;align-items:center;gap:.6rem;font-size:1.75rem;line-height:1;letter-spacing:-.005em;white-space:nowrap;
+  color:var(--tinta);text-decoration:none}
+.marca:hover{color:var(--tinta)}
+/* El sello de la marca: un cuadrado teja con filete y relleno interior */
+.sello{display:inline-block;flex:none;width:.5em;height:.5em;border:1px solid var(--acento);padding:.09em;background:var(--acento) content-box}
+.navegacion{display:flex;flex-wrap:wrap;overflow:visible;row-gap:0;column-gap:1.35rem}
+.navegacion a{display:inline-block;white-space:nowrap;font-size:var(--versal);color:var(--tinta);text-decoration:none;
+  border-bottom:1px solid transparent;padding:.4rem 0 .25rem}
+.navegacion a[aria-current]{color:var(--acento);border-bottom-color:var(--acento)}
+.navegacion a:hover{color:var(--acento)}
+@property --menu-izq{syntax:"<length>";inherits:false;initial-value:0px}
+@property --menu-der{syntax:"<length>";inherits:false;initial-value:0px}
+/* Por debajo de 70rem, el menú va bajo la marca, en una sola fila que se desplaza de lado, sin script: llega hasta
+   los bordes de la pantalla, un degradado en el borde avisa de que hay más y el hueco final deja el último enlace
+   fuera del degradado. El relleno vertical deja sitio al contorno del foco; cada enlace, 44 px de alto o más. */
+@media (max-width:69.99rem){
+  .cabecera .marco{flex-direction:column;align-items:flex-start;gap:.2rem;padding-block:.85rem 0}
+  .navegacion{--sangria:1.25rem;--menu-izq:0px;--menu-der:2.5rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    overscroll-behavior-x:contain;width:calc(100% + 2 * var(--sangria));margin:-.35rem calc(-1 * var(--sangria));
+    padding:.35rem var(--sangria);scroll-padding-inline:var(--sangria);column-gap:1.25rem;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--menu-izq),#000 calc(100% - var(--menu-der)),transparent);
+    mask-image:linear-gradient(to right,transparent,#000 var(--menu-izq),#000 calc(100% - var(--menu-der)),transparent)}
+  .navegacion::after{content:"";flex:none;width:var(--sangria)}
+  /* Con el teclado, el enlace con el foco puede quedar en el borde (el navegador no siempre desplaza el menú):
+     mientras dura, sin degradado, para que se lea entero */
+  .navegacion:has(a:focus-visible){-webkit-mask-image:none;mask-image:none}
+  .navegacion a{flex:none;padding-block:.65rem .45rem}
+  /* Donde se admite, el menú abre ya desplazado hasta la sección en la que se está, centrada si se puede */
+  .navegacion a[aria-current]{scroll-initial-target:nearest;scroll-snap-align:center}
+}
+@media (max-width:69.99rem) and (min-width:44rem){.navegacion{--sangria:2rem}}
+/* En el móvil, algo más compacto, para que se vean más secciones antes de desplazarlo (el alto táctil no cambia) */
+@media (max-width:43.99rem){.navegacion{column-gap:1rem}.navegacion a{font-size:1rem;letter-spacing:.03em}}
+@media (max-width:69.99rem) and (pointer:coarse){.navegacion{scrollbar-width:none}.navegacion::-webkit-scrollbar{display:none}}
+@media (max-width:69.99rem) and (pointer:fine){.navegacion{scrollbar-width:thin}}
+/* Donde el navegador sigue el desplazamiento sin script, el degradado sale solo en el lado en que queda menú, y nada
+   si el menú cabe entero. Donde no, queda el degradado fijo del borde derecho. */
+@keyframes pista-menu{0%{--menu-izq:0px;--menu-der:2.5rem}6%{--menu-izq:1.5rem}94%{--menu-der:2.5rem}100%{--menu-izq:1.5rem;--menu-der:0px}}
+@supports (animation-timeline:scroll()){
+  @media (max-width:69.99rem){.navegacion{--menu-der:0px;animation:pista-menu linear both;animation-timeline:scroll(self inline)}}
+}
+@media (min-width:70rem){.navegacion{margin-left:auto}}
 
-main{padding-block:1.5rem 3rem}
-
-.portada{text-align:center;padding-block:2rem 2.25rem}
-.antetitulo{font-family:var(--titular);font-size:clamp(1rem,5vw,1.3rem);letter-spacing:.05em;margin:0;color:var(--tinta)}
-.portada h1{font-size:clamp(3.4rem,15.5vw,6.5rem);margin-block:.1em .15em}
-.portada .lema{max-width:32rem;margin-inline:auto;color:var(--gris)}
-
-.rotulo{font-family:var(--titular);font-size:2rem;border-top:3px solid var(--tinta);padding-top:.55rem;margin-top:2.5rem}
+/* ===== 6. Rótulos, botones y enlaces con flecha ===== */
+.rotulo,.cuerpo>h2{font-size:1.375rem;line-height:1.2;letter-spacing:.08em;color:var(--tinta);border-top:1px solid var(--filete);
+  padding-top:.8rem;margin-top:3rem}
+.bloque{margin-top:4rem;scroll-margin-top:1rem}
+.bloque>.rotulo{margin-top:0}
+.rotulo-sub{font-size:var(--versal);line-height:1.2;color:var(--gris);margin:2.75rem 0 0}
+.bloque-intro{color:var(--gris);margin:.4rem 0 0}
 .vacio{color:var(--gris)}
 
+.boton{display:inline-block;font-size:1.125rem;line-height:1.1;letter-spacing:.07em;color:var(--boton-txt);background:var(--boton);
+  border:1px solid var(--boton);border-radius:0;padding:.8rem 1.25rem .85rem;text-decoration:none;cursor:pointer;
+  transition:background .15s ease,color .15s ease}
+@media (hover:hover){.boton:hover{background:transparent;color:var(--tinta)}}
+
+.mas{display:inline-block;font-size:var(--versal);color:var(--acento);text-decoration:none;padding-block:.65rem;margin-block:-.65rem}
+.mas::after,.indice .flecha::before{content:"";display:inline-block;width:.34em;height:.34em;border-top:1px solid;border-right:1px solid;
+  transform:rotate(45deg);vertical-align:.14em}
+.mas::after{margin-left:.45em}
+@media (hover:hover){.mas:hover{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--acento)}}
+
+/* ===== 7. Portada ===== */
+.heroe{display:grid;gap:1.25rem;align-items:center;padding-block:2rem 1rem}
+.heroe-img{margin:0;order:-1}
+.heroe-img img{width:100%}
+.heroe h1{font-size:var(--h-portada);line-height:1.02;margin:.4rem 0 1rem}
+.heroe .lema{font-size:1.3rem;line-height:1.5;color:var(--gris);font-style:italic;max-width:30rem;margin:0}
+.heroe-botones{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem;margin-top:1.9rem}
+/* La línea de estado, equilibrada: sin una palabra sola en el último renglón */
+.estado{color:var(--gris);font-size:var(--t-m);line-height:1.5;border-top:1px solid var(--linea);padding-top:.85rem;margin:2rem 0 0;
+  max-width:32rem;text-wrap:balance}
+@media (min-width:60rem){
+  .heroe{grid-template-columns:1fr 1.05fr;gap:4rem;padding-block:4rem 3.5rem}
+  .heroe-img{order:0}
+}
+
+/* La publicación destacada: el cartel con paspartú (centrado sobre una placa más honda, con filete fino) */
+.destacada{display:grid;gap:1.5rem;margin-top:1.75rem;padding-bottom:2rem;border-bottom:1px solid var(--linea)}
+.dest-img{display:flex;align-items:center;justify-content:center;background:var(--hondo);border:1px solid var(--linea);padding:1.25rem}
+.destacada img{width:min(60%,14rem);height:auto;border:1px solid var(--linea)}
+.dest-txt{padding:0}
+@media (min-width:44rem){
+  .destacada{grid-template-columns:18rem 1fr;gap:2.75rem}
+  .dest-img{padding:1.75rem}
+  .destacada img{width:100%;aspect-ratio:4/5;object-fit:contain}
+  .dest-txt{align-self:start}
+}
+.dest-entradilla{font-size:var(--t-l);line-height:1.5;font-style:italic;color:var(--gris);text-wrap:pretty}
+.dest-puntos{list-style:none;border-top:1px solid var(--linea);margin:1.25rem 0 1.1rem;padding:.6rem 0 0}
+.dest-puntos li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;padding:.3rem 0;font-size:var(--versal);line-height:1.45}
+
+/* Anteriores */
+.rejilla-posts{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:0 2.5rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+@media (min-width:60rem){.rejilla-posts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tp{display:block;border-top:1px solid var(--linea)}
+.tp-txt{padding:1.1rem 0 .5rem}
+.tp p{margin:.35rem 0 0;font-size:1rem;line-height:1.5;color:var(--gris)}
+.ver-todo{margin-top:1.5rem}
+.tp h3 a,.destacada h3 a{color:var(--tinta);text-decoration:none}
+@media (hover:hover){.tp h3 a:hover,.destacada h3 a:hover{color:var(--acento);text-decoration:underline;text-decoration-color:var(--acento)}}
+
+/* Por materia: un índice de voces, con su recuento */
+.temas{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:.9rem 0 0;padding:0}
+.temas a{display:inline-block;font-size:var(--versal);line-height:1.2;color:var(--tinta);text-decoration:none;border:1px solid var(--borde);
+  padding:.7rem .85rem .72rem}
+.temas .cuenta{display:inline-block;margin-left:.45em;color:var(--acento);font-variant-caps:normal;letter-spacing:0}
+@media (hover:hover){.temas a:hover{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}.temas a:hover .cuenta{color:inherit}}
+
+/* Para la oposición */
+.rejilla-2{display:grid;gap:2.5rem;margin-top:1.75rem}
+@media (min-width:44rem){.rejilla-2{grid-template-columns:1fr 1fr}}
+.ts{display:flex;flex-direction:column;color:var(--tinta);text-decoration:none;border-top:1px solid var(--linea)}
+.ts img{width:100%;margin-top:1.25rem;border-bottom:1px solid var(--linea)}
+.ts-txt{display:flex;flex-direction:column;gap:.45rem;padding:1.1rem 0 0}
+.ts-tit{font-size:1.9rem;line-height:1.12;text-wrap:balance}
+.ts-desc{color:var(--gris);line-height:1.45;text-wrap:pretty}
+.ts-dato{color:var(--gris);font-size:var(--t-m)}
+.ts .mas{padding-block:0;margin-block:.25rem 0}
+@media (hover:hover){.ts:hover .ts-tit{color:var(--acento)}}
+
+/* Quién escribe */
+.autor{display:grid;grid-template-columns:7rem 1fr;gap:1.25rem;align-items:center;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--filete)}
+.autor img{width:7rem;height:7rem}
+.autor img,.retrato img{border-radius:50%;aspect-ratio:1;object-fit:cover;border:4px solid var(--fondo);box-shadow:0 0 0 1px var(--linea)}
+.autor p{margin:.25rem 0;line-height:1.45}
+.autor .nombre{font-size:1.9rem;line-height:1.15}
+.autor small{color:var(--gris)}
+@media (min-width:44rem){.autor{grid-template-columns:9rem 1fr;gap:2rem}.autor img{width:9rem;height:9rem}}
+@media screen and (max-width:43.99rem){
+  .autor{grid-template-columns:4.75rem 1fr;column-gap:1rem;row-gap:.15rem;padding-top:1.5rem}
+  .autor>div{display:contents}
+  .autor img{grid-row:1/3;width:4.75rem;height:4.75rem}
+  .autor .ts-kicker{grid-column:2;align-self:end;margin:0}
+  .autor .nombre{grid-column:2;align-self:start;margin:0;font-size:1.5rem}
+  .autor>div>p:nth-child(n+3){grid-column:1/-1}
+}
+
+/* ===== 8. Páginas interiores: cabecera común, migas y listas ===== */
+.cab-pag{padding-block:2rem .5rem;margin-bottom:1.25rem}
+.cab-pag>*:not(.cab-img),.cab-txt>*{max-width:var(--lectura)}
+.cab-pag h1{font-size:var(--h-pagina);margin:.5rem 0 .85rem}
+.cab-pag .entradilla{font-size:var(--t-l);line-height:1.5;margin:0}
+.cab-pag .entradilla+p{margin-top:.75rem}
+.cab-meta{color:var(--gris);font-size:var(--t-m);margin:.75rem 0 0}
+/* La ilustración de la cabecera: bajo el titular en el móvil y a la derecha desde 60rem. Las bandas y las vistas
+   ocupan la columna; el escritorio de los tests y los objetos sueltos (materias, la 404) van enteros, a una altura
+   fija y contra el margen derecho, sin ampliarse. En el móvil, las vistas pasan a su banda (<picture>) y los objetos
+   van pequeños a la derecha del texto, al pie, para no empujar hacia abajo lo que sigue. */
+.cab-img{margin:1.25rem 0 0}
+.cab-img img{width:100%}
+.cab-img--objeto img{width:auto;height:6.5rem}
+/* El objeto suelto, en el móvil: el antetítulo a todo el ancho (no se estrecha junto al objeto) y el objeto a la
+   derecha del titular y de lo que le sigue, al pie */
+@media (max-width:59.99rem){
+  .cab-pag--img:has(.cab-img--objeto){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:end}
+  .cab-pag--img:has(.cab-img--objeto)>.cab-txt{display:contents}
+  .cab-pag--img:has(.cab-img--objeto) .cab-txt>*{grid-column:1}
+  .cab-pag--img:has(.cab-img--objeto) .cab-txt>.antetitulo{grid-column:1/-1}
+  .cab-pag--img:has(.cab-img--objeto)>.cab-img{grid-column:2;grid-row:2/span 3;align-self:end;margin:0}
+}
+@media (min-width:60rem){
+  .cab-pag--img,.cab-pag--img:has(.cab-img--objeto){display:grid;grid-template-columns:minmax(0,var(--lectura)) minmax(0,1fr);
+    column-gap:3rem;align-items:center}
+  .cab-img{margin:0}
+  .cab-img--vertical img{width:auto;height:auto;max-width:100%;max-height:22.5rem;margin-left:auto}
+  .cab-img--objeto img{height:9rem;margin-left:auto}
+}
+/* Migas: en redonda y en el gris cálido; los enlaces, subrayados. La barra va pegada a lo que la precede, para que
+   ningún renglón empiece por ella (la del marcado, oculta, sigue ahí sin estilos) */
+.migas{display:flex;flex-wrap:wrap;gap:1.5rem .5em;margin:0;font-size:1rem;line-height:1.3;color:var(--gris)}
+.migas a{color:var(--gris);text-decoration-color:var(--borde)}
+@media (hover:hover){.migas a:hover{color:var(--acento);text-decoration-color:currentColor}}
+.migas [aria-current]{color:var(--gris)}
+.migas>[aria-hidden="true"]{display:none}
+.migas>:not([aria-hidden]):not(:last-child)::after{content:"/";content:"/" / "";display:inline-block;margin-left:.5em;color:var(--gris)}
+/* En el móvil, solo el nivel de arriba, como «‹ Intervención-Tesorería (ITAL)», en un renglón: la ruta entera
+   partida en varios renglones separados parecía un rótulo suelto encima del titular. Las demás migas siguen ahí
+   para el lector de pantalla. */
+@media (max-width:43.99rem){
+  @supports selector(:has(a)){
+    .migas>*{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .migas>a:not(:has(~a)){position:static;width:auto;height:auto;margin:-.75rem 0;padding-block:.75rem;overflow:visible;
+      clip:auto;white-space:normal}
+    .migas>a:not(:has(~a))::before{content:"‹\00a0";content:"‹\00a0" / "";display:inline-block}
+    .migas>a:not(:has(~a)):not([aria-hidden]):not(:last-child)::after{content:none}
+  }
+}
+
 .lista{list-style:none;margin:.75rem 0 0;padding:0}
-.lista>li{display:grid;grid-template-columns:5.5rem 1fr;gap:.9rem;padding-block:1.1rem;border-top:1px solid var(--linea)}
+.lista>li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.9rem;padding-block:1.4rem;border-top:1px solid var(--linea)}
 .lista>li:first-child{border-top:0}
-.lista h3{font-size:1.65rem}
-.lista h3 a{color:var(--tinta);text-decoration:none}
-.lista h3 a:hover{color:var(--teja)}
-.lista p{margin:.3rem 0 0;font-size:.975rem;line-height:1.45}
-.fecha{font-family:var(--titular);font-size:1.1rem;letter-spacing:.04em;color:var(--teja);margin:0 0 .15rem}
-.lista .fecha{margin:0 0 .15rem}
+@media (min-width:44rem){.lista>li{grid-template-columns:7rem minmax(0,1fr);gap:1.25rem}}
+/* El cartel, también con paspartú */
+.lista>li>a:first-child{display:block;align-self:start;background:var(--hondo);border:1px solid var(--linea);padding:.45rem}
+.lista img{border:1px solid var(--linea)}
+.lista :is(h2,h3){font-size:var(--h-seccion);line-height:1.15}
+.lista :is(h2,h3) a{color:var(--tinta);text-decoration:none}
+@media (hover:hover){.lista :is(h2,h3) a:hover{color:var(--acento);text-decoration:underline;text-decoration-color:var(--acento)}}
+.lista p{margin:.3rem 0 0;font-size:var(--t-m);line-height:1.5;color:var(--gris)}
+@media (max-width:43.99rem){.lista :is(h2,h3){font-size:1.3rem}}
+/* Por debajo de 24rem, «Intervención-Tesorería» y «Secretaría-Intervención» pueden partirse por el guion */
+@media (max-width:24rem){h1 .nw{white-space:normal}.cab-pag h1{font-size:2rem}}
 
-.destacada{display:grid;gap:1.25rem;margin-top:.75rem}
-.destacada h3{font-size:clamp(2rem,7vw,2.6rem)}
-.destacada h3 a{color:var(--tinta);text-decoration:none}
-.destacada h3 a:hover{color:var(--teja)}
-.destacada img{max-width:13rem}
+/* Títulos de las publicaciones. El texto de origen los trae en mayúsculas (son los titulares de LinkedIn): se
+   componen en versalitas, nunca en mayúsculas a toda caja, sin interletra añadida. Si un día llegan en tipo
+   oración, basta con quitar esta regla. Los documentos, que ya van en tipo oración, no la llevan. */
+.destacada h3,.tp h3,.post-cabecera h1,.lista :is(h2,h3),.apuntes a:not([href*="#"]){font-variant-caps:all-small-caps;letter-spacing:0}
+.lista :is(h2,h3):has(a[href$=".pdf"]){font-variant-caps:normal}
+.destacada h3{font-size:clamp(1.5rem,3.9vw,2.3rem);line-height:1.08;margin:.4rem 0 .8rem}
+.tp h3{font-size:1.45rem;line-height:1.1;margin:.3rem 0 .1rem}
 
-.temas{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.9rem 0 0;padding:0}
-.temas a{display:inline-block;font-family:var(--titular);font-size:1.15rem;letter-spacing:.04em;line-height:1;color:var(--tinta);text-decoration:none;border:2px solid var(--tinta);padding:.5rem .7rem .4rem}
-.temas a:hover{background:var(--tinta);color:var(--marfil)}
+/* ===== 9. La publicación ===== */
+/* Cabecera, ficha e índice al lado en pantallas anchas */
+.post-rejilla{display:grid;grid-template-areas:"cab" "lado" "cuerpo";max-width:42rem;margin-inline:0;padding-top:clamp(1.25rem,3vw,2.25rem)}
+.post-cabecera{grid-area:cab;border-bottom:3px double var(--filete);padding-bottom:1.6rem}
+.post-lado{grid-area:lado}
+.post-cuerpo{grid-area:cuerpo;min-width:0}
+.post-cabecera h1{font-size:var(--h-publicacion);line-height:1.08;margin:.5rem 0 .2rem}
+.post-cabecera .entradilla{font-size:1.3rem;line-height:1.5;font-style:italic;color:var(--gris);margin:1rem 0 0}
+.ficha{display:none}
+.ficha p{color:var(--gris)}
+@media (min-width:72rem){
+  .post-rejilla{max-width:none;grid-template-columns:minmax(0,42rem) 17rem;grid-template-areas:"cab lado" "cuerpo lado";
+    justify-content:space-between;column-gap:3rem}
+  .pegajoso{position:sticky;top:1.25rem;max-height:calc(100vh - 2.5rem);overflow:auto}
+  .ficha{display:block;border-top:1px solid var(--filete);border-bottom:1px solid var(--linea);padding:.8rem 0 .9rem;margin-top:.4rem}
+  .ficha p{margin:.15rem 0;font-size:var(--t-m)}
+  .post-lado .indice{margin-top:1rem;border:0;padding:0}
+  .post-lado .indice a{font-size:.98rem}
+}
+/* Por debajo, la ficha es una línea de datos bajo la cabecera */
+@media (max-width:71.99rem){
+  .post-lado .indice{border-top:0;margin-top:.75rem;padding-top:0}
+  .ficha{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.75rem}
+  .ficha p{margin:0;font-size:var(--t-s)}
+  .ficha .ficha-tit,.ficha .ficha-fecha{display:none}
+}
+.correccion{border:1px solid var(--linea);border-top-color:var(--acento);background:var(--papel);padding:.8rem 1rem;margin-top:1.5rem}
+.correccion h2{font-size:var(--versal);line-height:1.2;color:var(--acento)}
+.correccion p{margin:.35rem 0 0;font-size:var(--t-m);line-height:1.5}
 
-.post-cabecera{display:grid;grid-template-columns:1fr 5.5rem;grid-template-areas:"t t" "e i";gap:.75rem 1rem;align-items:start}
-.pc-titulo{grid-area:t}
-.post-cabecera h1{font-size:clamp(2.5rem,9.5vw,3.75rem)}
-.entradilla{grid-area:e;font-size:1.2rem;line-height:1.4;margin:0}
-.post-cabecera img{grid-area:i;width:100%;border:1px solid var(--linea)}
-
-.correccion{border:1px solid var(--borde);border-left:4px solid var(--teja);background:var(--papel);padding:.7rem 1rem;margin-top:1.5rem}
-.correccion h2{font-size:1.2rem;letter-spacing:.04em;color:var(--teja)}
-.correccion p{margin:.35rem 0 0;font-size:.95rem;line-height:1.5}
-
+/* Índice: los números a la derecha, en cifras de caja alta y tabulares */
 .indice{margin-top:1.75rem;border-block:1px solid var(--linea);padding-block:.75rem .5rem}
-.indice h2{font-size:1.15rem;letter-spacing:.05em;color:var(--gris)}
+.indice .indice-tit{font-size:1rem}
 .indice ol{list-style:none;margin:.35rem 0 0;padding:0}
-.indice a{display:grid;grid-template-columns:1.75rem 1fr;gap:.35rem;padding-block:.35rem;color:var(--tinta);text-decoration:none;line-height:1.35}
-.indice a:hover span:last-child{color:var(--teja);text-decoration:underline}
-.indice .n{font-family:var(--titular);font-size:1.3rem;line-height:1.05;color:var(--teja)}
+.indice a{display:grid;grid-template-columns:1.75rem 1fr;gap:.55rem;padding-block:.35rem;color:var(--tinta);text-decoration:none;line-height:1.4}
+.indice a:hover span:last-child{color:var(--acento);text-decoration:underline;text-decoration-color:var(--acento)}
+.post-lado .indice a:focus-visible{outline-offset:-3px}
+.indice .n,.dest-puntos .n{text-align:right;color:var(--acento);font-variant-numeric:lining-nums tabular-nums}
 
-.programa{font-size:.8125rem;line-height:1.4;color:var(--gris);margin:.7rem 0 0}
-
-.documento{border:3px solid var(--tinta);background:var(--papel);padding:1rem 1.1rem;margin-top:1.75rem}
-.documento h2{font-size:1.65rem}
-.documento p{margin:.35rem 0 .8rem;color:var(--gris);font-size:.95rem}
-.boton{display:inline-block;font-family:var(--titular);font-size:1.25rem;letter-spacing:.04em;line-height:1;color:#fff;background:var(--azul);text-decoration:none;padding:.7rem 1rem .6rem}
-.boton:hover{background:var(--tinta);color:#fff}
-
-.cuerpo h2{font-size:2.1rem;border-top:3px solid var(--tinta);padding-top:.55rem;margin-top:2.5rem}
-
-.punto{display:grid;grid-template-columns:2.1rem 1fr;gap:.25rem .6rem;margin-top:2rem;scroll-margin-top:1rem}
-.punto-n{font-family:var(--titular);font-size:2.75rem;line-height:.95;color:var(--teja);text-decoration:none}
+/* Cada punto: el número, la categoría, el titular y la fuente */
+.cuerpo>h2{margin-top:3rem}
+.punto{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.25rem .75rem;margin-top:2.75rem;scroll-margin-top:1rem}
+@media (min-width:44rem){.punto{grid-template-columns:2.75rem minmax(0,1fr)}}
+.punto-n{align-self:start;font-size:2.75rem;line-height:.95;color:var(--acento);text-decoration:none;text-align:right;
+  font-variant-numeric:lining-nums tabular-nums}
 .punto-n:hover{color:var(--tinta)}
-.punto:target{background:#FBECE6;box-shadow:0 0 0 .6rem #FBECE6}
+.punto:target{background:var(--resalte);box-shadow:0 0 0 .75rem var(--resalte)}
 .punto-cuerpo{min-width:0}
-.punto-cat{font-family:var(--titular);font-size:1.15rem;line-height:1.2;letter-spacing:.03em;color:var(--gris);margin:.2rem 0 .3rem}
-.punto h3{font-family:var(--texto);font-weight:700;font-size:1.2rem;line-height:1.3;letter-spacing:0}
-.punto-autor{color:var(--gris);font-size:.95rem}
+.punto-cat{font-size:1rem;line-height:1.35;color:var(--gris);margin:.45rem 0 .35rem}
+.punto :is(h2,h3){font-size:1.5rem;line-height:1.25}
+.punto-autor{color:var(--gris);font-size:var(--t-m)}
+/* En el móvil, el número va en la línea de la categoría, alineado con su primer renglón aunque esta se parta;
+   si el punto no lleva categoría (o el navegador no entiende :has), el número es una capitular */
+@media screen and (max-width:43.99rem){
+  .punto{display:block}
+  .punto-n{float:left;font-size:2.4rem;line-height:.9;padding-block:.4rem;margin:-.1rem .55rem -.4rem 0}
+  .punto:has(>.punto-cuerpo>.punto-cat:first-child){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.6rem;align-items:baseline}
+  .punto:has(>.punto-cuerpo>.punto-cat:first-child) .punto-n{float:none;grid-column:1;grid-row:1;font-size:2rem;line-height:1;
+    padding-block:.4rem;margin:-.4rem 0}
+  .punto:has(>.punto-cuerpo>.punto-cat:first-child) .punto-cuerpo{display:contents}
+  .punto:has(>.punto-cuerpo>.punto-cat:first-child) .punto-cat{grid-column:2;grid-row:1;margin:0}
+  .punto:has(>.punto-cuerpo>.punto-cat:first-child) .punto-cuerpo>:not(.punto-cat){grid-column:1/-1;min-width:0}
+  .punto :is(h2,h3){font-size:1.35rem}
+}
 
-.fuente{background:var(--papel);border:1px solid var(--borde);padding:.8rem .95rem;margin-top:.9rem;font-size:.95rem;line-height:1.5;color:var(--gris)}
-.fuente .literal{font-family:var(--serifa);font-size:1.07em;color:var(--tinta)}
-.fuente blockquote{color:var(--gris)}
-.fuente h4{font-family:var(--titular);font-weight:400;font-size:1.05rem;letter-spacing:.05em;margin:0 0 .25rem;color:var(--gris)}
+/* La fuente y la cita literal: en papel; la cita, en serifa redonda con su filete teja */
+.fuente{background:var(--papel);border:1px solid var(--linea);padding:1rem 1.15rem;margin-top:.9rem;font-size:var(--t-m);line-height:1.55;color:var(--gris)}
+.fuente .fuente-tit{font-size:1rem;margin:0 0 .35rem}
+.fuente .ref{color:var(--tinta)}
 .fuente p{margin:.45rem 0}
-.fuente blockquote{margin:.6rem 0;padding-left:.75rem;border-left:3px solid var(--teja)}
+.fuente blockquote{position:relative;margin:.75rem 0;padding-left:.9rem;border-left:1px solid var(--acento);color:var(--gris)}
+.fuente .literal{font-style:normal;font-size:1.06em;color:var(--tinta)}
 .fuente ul{margin:.3rem 0;padding-left:1.15rem}
 .fuente li{margin:.2rem 0}
 .fuente .abrir{margin-bottom:.1rem}
+.fuente .abrir a{display:inline-block;padding-block:.65rem;margin-block:-.65rem}
+.programa{font-size:var(--t-s);line-height:1.4;color:var(--gris);margin:.7rem 0 0}
+.firmeza{color:var(--acento);white-space:nowrap}
 
-.llevarse{background:var(--tinta);color:var(--marfil);list-style:none;margin:.9rem 0 0;padding:1rem 1.1rem}
-.llevarse li{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;padding-block:.3rem}
+/* Para llevarse: entre dos filetes, con sus números */
+.llevarse{list-style:none;margin:.9rem 0 0;padding:1rem 0;border-block:1px solid var(--filete);counter-reset:ll}
+.llevarse li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;padding-block:.3rem}
+.llevarse li::before{counter-increment:ll;content:counter(ll);content:counter(ll) / "";text-align:right;color:var(--acento);
+  font-variant-numeric:lining-nums tabular-nums}
 
-.nota{color:var(--gris);font-size:.95rem;margin-top:1.5rem}
+.nota{color:var(--gris);font-size:var(--t-m);margin-top:1.5rem}
+.documento{border:1px solid var(--linea);border-top-color:var(--acento);background:var(--papel);padding:1rem 1.1rem;margin-top:1.75rem}
+.documento h2{font-size:var(--h-seccion)}
+.documento p{margin:.35rem 0 .8rem;color:var(--gris);font-size:var(--t-m)}
+.firma,.citar{color:var(--gris);font-size:var(--t-s);border-top:1px solid var(--linea);padding-top:.75rem}
+.firma{margin-top:2.5rem}
+.citar{margin-top:1.25rem}
+.citar+.firma{border-top:0;margin-top:.5rem;padding-top:0}
 .pie-post{border-top:1px solid var(--linea);margin-top:2rem;padding-top:1rem}
+.pie-post .rotulo-sub{margin-top:1rem}
+.sigue{max-width:42rem;margin-top:3rem}
 
-.fijo h1{font-size:clamp(2.8rem,11vw,4rem);margin-bottom:.5rem}
-.fijo h2{font-size:1.65rem;margin-top:1.75rem}
-
+/* ===== 10. Páginas fijas y materias ===== */
+.fijo h2{font-size:var(--h-seccion);border-top:1px solid var(--linea);padding-top:.7rem;margin-top:2.25rem}
+.retrato{float:right;width:9rem;margin:.3rem 0 1rem 1.75rem;shape-outside:circle(50%);shape-margin:1rem}
+.retrato figcaption{font-size:var(--t-s);font-style:italic;color:var(--gris);text-align:center;margin-top:.35rem}
+@media screen and (max-width:43.99rem){.retrato{float:none;width:7rem;margin:0 0 1rem}}
 .tema{scroll-margin-top:1rem}
 .apuntes{list-style:none;margin:.5rem 0 0;padding:0}
-.apuntes li{padding-block:.6rem;border-top:1px solid var(--linea)}
+.apuntes li{display:grid;gap:.15rem;padding-block:.75rem;border-top:1px solid var(--linea)}
 .apuntes li:first-child{border-top:0}
-.apuntes small{display:block;color:var(--gris);font-size:.875rem;line-height:1.35}
+.apuntes a{color:var(--tinta)}
+.apuntes small{display:block;color:var(--gris);font-size:var(--t-m);line-height:1.35}
 
-.pie{border-top:3px solid var(--tinta);font-size:.9rem;color:var(--gris);padding-block:1rem 2rem}
+/* ===== 11. Pie: papel más hondo, filete doble y versalitas ===== */
+.pie{background:var(--hondo);color:var(--gris);border-top:3px double var(--filete);padding-block:3rem;font-size:var(--t-m)}
 .pie p{margin:.2rem 0}
-.pie a{color:var(--tinta);display:inline-block;padding-block:.35rem}
-
-@media (min-width:44rem){
-  .marco{padding-inline:2rem}
-  .identidad{order:3}
-  .navegacion{width:auto;gap:0 1.25rem}
-  .navegacion a{font-size:1.2rem}
-  .lista>li{grid-template-columns:7rem 1fr;gap:1.25rem}
-  .destacada{grid-template-columns:15rem 1fr;align-items:center;gap:1.75rem}
-  .destacada img{max-width:100%}
-  .post-cabecera{grid-template-columns:1fr 14rem;grid-template-areas:"t i" "e i";gap:.75rem 2rem}
-  .punto{grid-template-columns:2.75rem 1fr}
+.pie a{display:block;padding-block:.2rem;color:var(--tinta);text-decoration:none}
+.pie a:hover{color:var(--acento);text-decoration:underline}
+.pie-rejilla{display:grid;gap:1.5rem}
+@media (min-width:44rem){.pie-rejilla{grid-template-columns:2fr 1fr 1fr;gap:3rem}}
+.pie-marca{display:flex;align-items:center;gap:.5rem;font-size:1.5rem;line-height:1.1;color:var(--tinta);margin:0 0 .5rem}
+.pie-tit{font-size:var(--versal);line-height:1.1;color:var(--tinta);margin:0 0 .5rem}
+.pie-nota{margin-top:.6rem;font-size:var(--t-s)}
+@media screen and (max-width:43.99rem){
+  .pie-rejilla{grid-template-columns:1fr 1fr;gap:1.25rem 1rem}
+  .pie-rejilla>div:first-child{grid-column:1/-1}
+  .pie a{padding-block:.7rem}
 }
-.solo-impresion{display:none}
+/* «Usar esta web sin conexión» (lo pone el script común; sin él, o sin service worker, no sale): bajo la columna
+   «La web» en pantalla ancha, y a todo el ancho en el móvil, donde esa columna es estrecha. El botón, como los
+   secundarios de los tests (contorno de 1 px que se rellena), y de 44 px de alto o más. */
+.pie-copia[hidden]{display:none}
+.pie-copia{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;max-width:22rem}
+.pie-copia .pie-nota,.pie-copia-estado{margin:0}
+.pie-copia-estado{font-size:var(--t-s);color:var(--tinta)}
+.pie-copia-estado:empty{display:none}
+.pie-boton{font:400 var(--t-m)/1.25 var(--serifa);letter-spacing:0;text-align:left;color:var(--tinta);background:transparent;
+  border:1px solid var(--borde);border-radius:0;padding:.7rem .95rem .72rem;min-height:2.75rem;cursor:pointer}
+@media (hover:hover){.pie-boton:hover{background:var(--tinta);color:var(--hondo);border-color:var(--tinta)}}
+.pie-boton[aria-disabled="true"]{opacity:.6;cursor:progress}
+@media (min-width:44rem){.pie-copia{grid-column:3;margin-top:-1.75rem}}
+@media screen and (max-width:43.99rem){.pie-copia{grid-column:1/-1}}
+@media (forced-colors:active){.pie-boton{border:2px solid ButtonText}}
 
+/* ===== 12. Ilustraciones: grabados en una sola tinta ===== */
+/* Las hace ilustraciones.py: la tinta es la del texto (--tinta en claro) y el papel, el marfil de la página (--fondo
+   en claro); --lamina y --lamina-tinta guardan esos dos colores también en oscuro. En claro se funden con el papel:
+   con «darken», donde la lámina no tiene tinta queda la página, también si el marfil se desvía un punto al
+   comprimir. En oscuro, cada una lleva el trato de su hueco (ilustraciones.py, «oscuro»), que le pone su clase:
+   · estampa: las vistas, grabados con mucho tono (la plaza de Delft con su cielo, la biblioteca de Boullée, el
+     escritorio con sus cortinas, la imprenta, la encuadernación). En positivo, como una estampa sobre su propio
+     papel en una sala en penumbra: el papel, con un margen fino alrededor del grabado, baja a un marfil oscurecido
+     (el brillo lo apaga todo por igual), sin filete, para que la placa pese poco. Invertidas salían en negativo
+     fotográfico (comparado en capturas el 10/12/2026);
+   · trazo: los muebles sueltos sobre papel blanco (materias, la 404). Invertidos (el giro de tono les devuelve su
+     color), algo apagados, y con «lighten»: el papel invertido, más oscuro que el fondo, desaparece y no queda placa.
+   Con colores forzados, sin mezclas: se ven como una lámina. */
+.ilustracion{mix-blend-mode:darken}
+@media screen and (prefers-color-scheme:dark){
+  .ilustracion--estampa{mix-blend-mode:normal;background:var(--lamina);padding:.5rem;filter:brightness(.64)}
+  .ilustracion--trazo{filter:invert(1) hue-rotate(180deg) brightness(.7);mix-blend-mode:lighten}
+  /* Si la imagen no llega, su texto alternativo se lee: en la tinta de la lámina, que el filtro apaga (estampa) o
+     vuelve clara (trazo) */
+  .ilustracion--estampa,.ilustracion--trazo{color:var(--lamina-tinta)}
+  .dest-img img,.lista img{filter:brightness(.82)}
+  .autor img,.retrato img{filter:brightness(.92)}
+}
+@media (forced-colors:active){.ilustracion{mix-blend-mode:normal}}
+
+/* ===== 13. Zonas táctiles de 44 px o más: el relleno las agranda y el margen negativo deja el renglón como estaba ===== */
+.migas a{display:inline-block;padding-block:.75rem;margin-block:-.75rem}
+.marca{padding-block:.5rem;margin-block:-.5rem}
+.apuntes a{padding-block:.55rem;margin-block:-.55rem}
+.t-subescalas.t-temario h3 a{display:inline-block;padding-block:.5rem;margin-block:-.5rem}
+@media (max-width:43.99rem){
+  .indice a{padding-block:.65rem}
+}
+
+/* ===== 14. Utilidades ===== */
+.oculto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.solo-impresion{display:none}
+@media (forced-colors:active){.boton{border:2px solid ButtonText}.sello{forced-color-adjust:none}}
+
+/* ===== 15. Impresión: en blanco, sin menú ni botones; cada hoja lleva arriba la identificación ===== */
 @media print{
-  @page{margin:16mm 14mm}
-  body{background:#fff;font-size:10.5pt}
-  .navegacion,.saltar,.aviso-vista,.indice,.post-cabecera img,.boton,.pie-post,.temas{display:none}
-  .solo-impresion{display:block;font-size:8.5pt;color:#444;word-break:break-all}
-  .identidad{order:0}
-  .marco{max-width:none;padding-inline:0}
-  a{color:var(--tinta)}
+  @page{margin:16mm 14mm 18mm;
+    @top-left{content:"Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.";font:7pt system-ui,sans-serif;color:#444}
+    @bottom-right{content:"Pág. " counter(page) " de " counter(pages);font:7.5pt system-ui,sans-serif;color:#444}}
+  /* En la primera hoja la identidad ya va en la franja de arriba: no se repite en la cabecera de página */
+  @page :first{@top-left{content:none}}
+  :root{color-scheme:light}
+  body{background:#fff;color:#1F1B16;font-size:10.5pt}
+  a{color:#1F1B16}
+  .autor img,.heroe-img,.heroe-botones,.pie nav,.cab-img{display:none}
+  .navegacion,.saltar,.aviso-vista,.aviso-copia,.indice,.boton,.pie-post,.programa,.estado,.sigue{display:none}
+  main{padding-block:0}
+  .marco,main:not(.ancho) .marco{max-width:none;padding-inline:0}
+  main:not(.ancho) .marco>*,.cab-pag>*:not(.cab-img),.cab-txt>*,.sigue{max-width:none}
+  .cab-pag{padding-block:.5rem 0;margin-bottom:.5rem}
+  /* La identidad y el pie se leen en papel: sin fondos, en gris oscuro */
+  .franja-id{display:block;background:none}
+  .franja-id .identidad{color:#444;font-size:8.5pt;padding:0 0 2mm}
+  .cabecera{background:none;border-bottom:1pt solid #1F1B16}
+  .cabecera .marco{padding-block:0 2mm}
+  /* El pie, sin el relleno de pantalla: así cabe en la última hoja con texto en vez de quedarse solo en una nueva */
+  .pie{background:none;color:#444;border-top:1pt solid #1F1B16;break-inside:avoid;padding-block:.5rem 0;margin-top:.75rem;font-size:9pt}
+  .pie a,.pie-marca,.pie-tit{color:#1F1B16}
+  .pie-marca{font-size:12pt}
+  .pie-rejilla{display:block}
+  .pie-rejilla>div:not(:first-of-type){display:none}
+  .solo-impresion{display:block;font-size:8.5pt;color:#444;word-break:normal;overflow-wrap:anywhere}
+  .post-lado{display:none}
+  .post-rejilla{display:block;max-width:none}
   .fuente a[href^="http"]::after,.punto a[href^="http"]::after{content:" " attr(href);display:block;font-size:8.5pt;color:#444;word-break:break-all;text-decoration:none}
-  .fuente,.llevarse,.correccion,blockquote,.documento{break-inside:avoid}
-  h1,h2,h3,.punto-cat{break-after:avoid}
-  .llevarse{background:none;color:var(--tinta);border:1px solid var(--tinta)}
+  .fuente,.llevarse,.correccion,blockquote,.documento,.tp,.ts,.destacada,.autor,.t-subescalas>li,.t-temas li,.cab-pag{break-inside:avoid}
+  h1,h2,h3,.punto-cat,.rotulo-sub{break-after:avoid}
+  /* En papel no hay retrato: el texto del autor ocupa todo el ancho */
+  .autor{display:block}
+  /* La destacada, con el cartel pequeño y sin placa, para que quepa en la primera hoja bajo el titular */
+  .destacada{grid-template-columns:9rem 1fr}
+  .dest-img,.lista>li>a:first-child{background:none;border:0;padding:0}
+  .destacada img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
   .punto:target{background:none;box-shadow:none}
+  /* El sello de la marca, también sin fondos: su relleno se imprime */
+  .sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
