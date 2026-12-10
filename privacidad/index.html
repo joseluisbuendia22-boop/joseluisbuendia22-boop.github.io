@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Privacidad · Intervención local · Web personal de José Luis Buendía Alférez</title>
 <meta name="description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta name="author" content="José Luis Buendía Alférez">
 <link rel="stylesheet" href="../estilos/estilo.css">
+<script src="../estilos/app.js" defer></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../app.webmanifest">
+<link rel="apple-touch-icon" href="../img/icono-180.png">
 <meta property="og:title" content="Privacidad">
 <meta property="og:description" content="Normativa, jurisprudencia y doctrina para Secretaría, Intervención y Tesorería, y para el personal de la Administración local. Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.">
 <meta property="og:site_name" content="Intervención local · Web personal de José Luis Buendía Alférez">
@@ -23,24 +27,34 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="franja-id"><div class="marco"><p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p></div></div>
 <header class="cabecera"><div class="marco">
-<a class="marca" href="../">Intervención local</a>
-<p class="identidad">Web personal de José Luis Buendía Alférez, interventor de Administración local. No es la web de ninguna Administración ni habla en su nombre.</p>
-<nav class="navegacion" aria-label="Principal"><a href=".././">Inicio</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/">Temas</a><a href="../temario/">Temario</a><a href="../tests/">Tests</a><a href="../sobre-mi/">Sobre mí</a></nav>
+<a class="marca" href="../"><span class="sello" aria-hidden="true"></span>Intervención local</a>
+<nav class="navegacion" aria-label="Principal"><a href=".././">Inicio</a><a href="../temario/">Temario</a><a href="../tests/">Tests</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/">Materias</a><a href="../sobre-mi/">Sobre mí</a></nav>
 </div></header>
 <main id="contenido"><div class="marco">
-<div class="fijo"><h1>Privacidad</h1>
-<p>Esta web no usa cookies, ni analítica, ni formularios, ni comentarios, y no carga recursos de terceros. Por eso no muestra ningún aviso de cookies.</p>
+<header class="cab-pag"><p class="antetitulo">La web</p>
+<h1>Privacidad</h1>
+</header>
+<div class="fijo">
+<p>Esta web no usa cookies, ni analítica, ni formularios, ni comentarios, y no carga recursos de terceros. Lo que guarda en tu aparato (tu progreso de los tests y, si la pides, la copia para usar la web sin conexión) solo sirve para que la web funcione y no sale de él. Por eso no muestra ningún aviso de cookies.</p>
 <h2>Tests</h2>
-<p>La sección de <a href="../tests/">tests</a> es la única con un programa, y es propio: corrige las respuestas en tu navegador. Para que puedas repasar las preguntas falladas, guarda en el almacenamiento local de tu navegador qué preguntas has respondido y si acertaste. Ese dato no sale de tu dispositivo ni llega al titular de la web. Puedes borrarlo con el botón «Borrar mi progreso en este navegador» de la página de práctica o borrando los datos de este sitio en tu navegador.</p>
+<p>Todas las páginas llevan un programa propio y pequeño, que guarda la copia para usar la web sin conexión si la pides (se explica en el apartado siguiente), y la sección de tests lleva además los suyos: el que corrige las respuestas y los que guardan, pasan y cargan tu progreso. Para que puedas repasar las preguntas falladas, la sección de tests guarda en el almacenamiento local de tu navegador qué preguntas has hecho (respondidas o en blanco) y si acertaste. Ese dato no sale de tu aparato, salvo que tú lo pases a otro con un archivo o un código QR, ni llega al titular de la web. Puedes borrarlo con el botón «Borrar mi progreso en este navegador» de la página de práctica o borrando los datos de este sitio en tu navegador.</p>
+<p>Si quieres seguir en otro aparato, en la página de tests de cada subescala puedes guardar tu progreso en un archivo o pasarlo con un código QR. Las dos cosas las hace tu navegador: el archivo se guarda donde tú elijas, y el código lleva el progreso dentro de la dirección, en la parte que va detrás del signo #, que el navegador no envía a la web. Al cargarlo en el otro aparato, la página te enseña lo que trae y te pide que lo confirmes antes de sustituir el progreso que tenga. En esa misma página está también el botón para borrarlo.</p>
+<h2>Copia para usar sin conexión</h2>
+<p>Si pulsas «Usar esta web sin conexión», al pie de cualquier página, tu navegador guarda en tu aparato una copia de la portada, de la entrada del temario, de la de los tests y de la página «Sobre mí» (menos de un megabyte); y después, de cada página que abres y de las preguntas de cada parte de los tests que practicas. Los botones «Guardar el PDF para leerlo sin conexión», del temario, y «Guardar para usar sin conexión», de los tests de cada subescala, la activan también, y además guardan ese PDF o las preguntas de toda la subescala; dicen cuánto ocupa y sirven también para quitarlo. Si no pulsas ninguno de esos botones, la web no guarda ninguna copia. Con conexión, las páginas se piden a la web, así que ves la versión publicada, y la copia se pone al día: lo que cambia se cambia, y lo que se retira de la web se quita también de la copia. Sin conexión, o si la web no contesta en unos segundos o da un error, se usa la copia, y un aviso arriba lo dice, con la fecha en que se guardó. La copia está solo en tu aparato: no llega al titular de la web ni a nadie más. Para borrarla entera, pulsa «Dejar de usarla sin conexión», al pie de cualquier página (tu progreso de los tests no se toca), o borra los datos de este sitio en tu navegador (así se borra también tu progreso). También puedes instalar la web en el móvil o en el ordenador, como una aplicación; ni tu progreso ni la copia guardada salen de tu aparato por instalarla.</p>
 <h2>Alojamiento</h2>
-<p>La web está alojada en GitHub Pages, un servicio de GitHub. Según su documentación, GitHub registra y conserva por motivos de seguridad la dirección IP de quien visita un sitio de GitHub Pages, tenga o no cuenta en GitHub. El titular de esta web no accede a esos datos. Más información en la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">declaración de privacidad de GitHub</a>.</p>
+<p>La web está alojada en GitHub Pages, un servicio de GitHub. Según su documentación, GitHub registra y conserva por motivos de seguridad la dirección IP de quien visita un sitio de GitHub Pages, tenga o no cuenta en GitHub. El titular de esta web no accede a esos datos. Más información en la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">declaración de privacidad de GitHub</a>.</p>
 <h2>Contacto</h2>
 <p>Si escribes al correo de contacto del <a href="../aviso-legal/">aviso legal</a>, tus datos se usarán solo para contestarte.</p></div>
 </div></main>
-<footer class="pie"><div class="marco">
-<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p>
-<p><a href="../aviso-legal/">Aviso legal</a> · <a href="../privacidad/">Privacidad</a> · Sin cookies ni seguimiento.</p>
+<footer class="pie"><div class="marco pie-rejilla">
+<div><p class="pie-marca"><span class="sello" aria-hidden="true"></span>Intervención local</p>
+<p>© 2026 José Luis Buendía Alférez. Contenido divulgativo de elaboración propia. No es la web de ninguna Administración ni habla en su nombre.</p></div>
+<nav aria-label="Secciones"><p class="pie-tit">Secciones</p><a href="../temario/">Temario</a><a href="../tests/">Tests</a><a href="../publicaciones/">Publicaciones</a><a href="../documentos/">Documentos</a><a href="../temas/">Materias</a></nav>
+<div><p class="pie-tit">La web</p><a href="../sobre-mi/">Sobre mí</a><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a>
+<p class="pie-nota">Sin cookies ni seguimiento.</p></div>
+<div class="pie-copia" hidden></div>
 <p class="solo-impresion">https://www.intervencionlocal.es/privacidad/</p>
 </div></footer>
 </body>
