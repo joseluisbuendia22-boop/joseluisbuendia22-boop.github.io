@@ -40,7 +40,10 @@
   function fechaLarga(d) { return d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear(); }
   function dos(n) { return (n < 10 ? '0' : '') + n; }
   function fecha(iso) { var d = new Date(iso); return iso && !isNaN(d.getTime()) ? d : null; }
-  function mb(bytes) { return Math.max(0.1, bytes / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
+  /* Lo que ocupa, en megas de un millón de bytes (RD 2032/2009), con un decimal y coma: a la décima más cercana (la
+     mitad, hacia arriba) y nunca menos de 0,1 MB. Es la regla del generador para los tamaños de los PDF; y la cifra
+     de cada caja de guardar (data-bytes) ya viene redondeada a la décima, así que la nota dice lo mismo que la suma. */
+  function mb(bytes) { var d = Math.max(1, Math.round(bytes / 100000)); return Math.floor(d / 10) + ',' + (d % 10) + ' MB'; }
   function clave(url) { var u = new URL(url, window.location.href); u.search = ''; u.hash = ''; return u.href; }
 
   /* ---------- 1. la copia sin conexión, solo a petición ---------- */
