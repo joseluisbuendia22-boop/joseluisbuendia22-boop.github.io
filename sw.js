@@ -21,15 +21,17 @@
    la web: cualquier cambio renueva este fichero, y con él el service worker. Al renovarse, y solo con red, cambia por
    lo nuevo lo que ha cambiado en la web: un fichero que se publica con otra fecha en el nombre (una edición nueva
    del PDF de un bloque) se cambia por la edición vigente, y lo que ya no está en la web se quita del aparato, para
-   que no se siga leyendo sin conexión. El progreso de los tests no es de este fichero (va en el almacenamiento
-   local del navegador) y no se toca.
+   que no se siga leyendo sin conexión. La edición nueva de un PDF guardado se guarda también, en lugar de la vieja,
+   en cuanto se abre con conexión (o con su botón), sin esperar a la renovación; y sin conexión, mientras no llega, se
+   abre la edición que guardó el lector (la de ese mismo PDF, nunca la de otro bloque o subescala). El progreso de los
+   tests no es de este fichero (va en el almacenamiento local del navegador) y no se toca.
 
    No envía nada a nadie: solo pide ficheros de la propia web. */
 'use strict';
 
-const VERSION = "979ec70928486a85";
+const VERSION = "064f9c5556282476";
 const BASICO = ["","temario/","tests/","sobre-mi/","sin-conexion.html","estilos/estilo.css","tests/tests.css","estilos/app.js","tests/importar.js","tests/indice.js","tests/practica.js","tests/progreso.js","tests/qr.js","favicon.svg","app.webmanifest","img/icono-180.png","img/icono-192.png","img/icono-512.png","img/icono-512-maskable.png","img/2026-12-11-tribunal-cuentas-720.webp","img/ilustracion-portada-720.webp","img/ilustracion-portada43-720.webp","img/ilustracion-temario-720.webp","img/ilustracion-temario-banda-720.webp","img/ilustracion-tests-480.webp","img/ilustracion-tests-banda-720.webp","img/web-retrato-480.webp"];
-const HUELLAS = {"404.html":"56f2898ab50fac29","app.webmanifest":"5d30c05e8bb27c22","aviso-legal/index.html":"2ac3e8879a2dec94","documentos/extremos-adicionales-en-la-fiscalizacion-limitada-previa-2026-12-11.pdf":"a5dfeaf0e1c10480","documentos/index.html":"0dc9272d14b86652","estilos/app.js":"89eb18297850d782","estilos/estilo.css":"0a0081359cb5bcb6","favicon.svg":"15f62d01f57bb242","img/2026-11-10-novedades-1080.webp":"390e408c0a6b2fce","img/2026-11-10-novedades-720.webp":"1a59f41ab67b0f36","img/2026-11-10-novedades-og.jpg":"67ca40b2cb78edb9","img/2026-11-17-doctrinal-1080.webp":"c302b9ccd0e74da6","img/2026-11-17-doctrinal-720.webp":"64cee8729ef1e448","img/2026-11-17-doctrinal-og.jpg":"ecbb2a9c4a1a5555","img/2026-12-01-supremo-1080.webp":"c13c048bff0c33df","img/2026-12-01-supremo-720.webp":"ed8b903257175b2d","img/2026-12-01-supremo-og.jpg":"09b5d49b7e6c6a5c","img/2026-12-11-tribunal-cuentas-1080.webp":"3d8643782d368925","img/2026-12-11-tribunal-cuentas-720.webp":"782d392c82d48a31","img/2026-12-11-tribunal-cuentas-og.jpg":"72dcf8cd99b96ff8","img/icono-180.png":"d85ae78bf338e76d","img/icono-192.png":"4ec90215025eff61","img/icono-512-maskable.png":"6dc190c96f0ec903","img/icono-512.png":"0bfe126f1db21d72","img/ilustracion-documentos-1440.webp":"6cc62c85f0b488db","img/ilustracion-documentos-720.webp":"0be3ace57caede25","img/ilustracion-error-360.webp":"1a8dd10720d24e76","img/ilustracion-error-720.webp":"c5ceb46071670583","img/ilustracion-materias-360.webp":"9eafb4de4744e704","img/ilustracion-materias-720.webp":"e445e2dadae26d96","img/ilustracion-portada-1440.webp":"a71983718e59c34f","img/ilustracion-portada-720.webp":"8a203d8670ea277e","img/ilustracion-portada43-1440.webp":"33162a80ee170ca5","img/ilustracion-portada43-720.webp":"51c0eb991c29a3b3","img/ilustracion-publicaciones-1440.webp":"8a56fdef8ee722c6","img/ilustracion-publicaciones-720.webp":"25315f4b15d928bc","img/ilustracion-temario-1440.webp":"6033a93558867bc7","img/ilustracion-temario-720.webp":"635da2307aee6f8a","img/ilustracion-temario-banda-1440.webp":"aa9ef09cddb7aebd","img/ilustracion-temario-banda-720.webp":"e194a62414c05c2f","img/ilustracion-tests-480.webp":"ab519224415c1d95","img/ilustracion-tests-720.webp":"aca3566dd9001c55","img/ilustracion-tests-banda-1314.webp":"f1f76145fdd4cb71","img/ilustracion-tests-banda-720.webp":"e210a8d616a4a383","img/tarjeta-inicio.jpg":"9e3237b416237549","img/tarjeta-sobre-mi.jpg":"c2a1205f02d53e83","img/tarjeta-temario-01-ital.jpg":"82f993ff07fb0fe5","img/tarjeta-temario-01-seal.jpg":"e4d43a766acd1896","img/tarjeta-temario-01-sial.jpg":"d133d17281ff6f7d","img/tarjeta-temario-02-ital.jpg":"86d6dc5178018d99","img/tarjeta-temario-02-seal.jpg":"451b5ae3b35d85b7","img/tarjeta-temario-02-sial.jpg":"dec2e74c313d98d9","img/tarjeta-temario.jpg":"2f1f64e57f2d17e2","img/tarjeta-tests-ital.jpg":"8a9e77058fe37370","img/tarjeta-tests-seal.jpg":"641960e5ded37e70","img/tarjeta-tests-sial.jpg":"04cc0967739adeac","img/tarjeta-tests.jpg":"606ccc21e8f4bb1d","img/web-retrato-240.webp":"2c7dacf8b01bf486","img/web-retrato-480.webp":"3ad01d9dbca8a0f1","index.html":"da1bc28fa12277d9","privacidad/index.html":"60385b7df08a4f34","publicaciones/2026-11-10-novedades/index.html":"7a32d552dc144180","publicaciones/2026-11-17-doctrinal/index.html":"5b93fc3a04eb8afc","publicaciones/2026-12-01-supremo/index.html":"07eca616e0706700","publicaciones/2026-12-11-tribunal-cuentas/index.html":"8a72061d406fbad2","publicaciones/index.html":"869b50a73ce23dc5","sin-conexion.html":"bde7b590213d3c9f","sobre-mi/index.html":"5caacd167487c839","temario/01-estado-y-poderes/index.html":"f0bc0ab5c47867bc","temario/01-estado-y-poderes/ital/index.html":"1beecb962fc79fed","temario/01-estado-y-poderes/seal/index.html":"be6db6e5e350f010","temario/01-estado-y-poderes/sial/index.html":"6a141a94288834e1","temario/01-estado-y-poderes/temario-01-estado-y-poderes-ital-2026-12-10.pdf":"015264ab23726f27","temario/01-estado-y-poderes/temario-01-estado-y-poderes-seal-2026-12-10.pdf":"3a8d1d8ca32cc8ef","temario/01-estado-y-poderes/temario-01-estado-y-poderes-sial-2026-12-10.pdf":"36c45ccc97009e3f","temario/02-la-administracion-y-sus-marcos/index.html":"4b59eccc673f0fb3","temario/02-la-administracion-y-sus-marcos/ital/index.html":"e403a00fe8105c6b","temario/02-la-administracion-y-sus-marcos/seal/index.html":"61db78b7cabed2dd","temario/02-la-administracion-y-sus-marcos/sial/index.html":"86645017854ac7b1","temario/02-la-administracion-y-sus-marcos/temario-02-la-administracion-y-sus-marcos-ital-2026-12-10.pdf":"fd09466b15291778","temario/02-la-administracion-y-sus-marcos/temario-02-la-administracion-y-sus-marcos-seal-2026-12-10.pdf":"e7d966652242a463","temario/02-la-administracion-y-sus-marcos/temario-02-la-administracion-y-sus-marcos-sial-2026-12-10.pdf":"48f386bf141506d4","temario/index.html":"c38b182f7d0e0dd2","temas/index.html":"98c397f252873b9f","tests/datos/ital-especial.json":"94c0756fbca3bbd7","tests/datos/ital-general.json":"94094666d8c93a51","tests/datos/ital-simulacros.json":"1e5260a78e48fe84","tests/datos/seal-especial.json":"f7a5fdf5c5fcebcd","tests/datos/seal-general.json":"f03c042648ebf3f7","tests/datos/seal-simulacros.json":"f75510ac21721fd8","tests/datos/sial-especial.json":"22ec9a63bfd7ec0b","tests/datos/sial-general.json":"5b8530ab283cf88d","tests/datos/sial-simulacros.json":"64f83aa11e7021e2","tests/importar/index.html":"e3ddbe08e5682372","tests/importar.js":"50ab2a43b1b6a1da","tests/index.html":"bc9ae514a2394242","tests/indice.js":"bb26fa3200dbdba4","tests/ital/index.html":"e17dcb9e0bd8cef2","tests/pdf/test-ital-parte-especial-2026-12-05.pdf":"608599b1d5885d78","tests/pdf/test-ital-parte-general-2026-12-05.pdf":"cb512a17858c513b","tests/pdf/test-ital-simulacros-2026-12-05.pdf":"1da6154de64137f2","tests/pdf/test-seal-parte-general-2026-12-05.pdf":"201c03b939926425","tests/pdf/test-seal-simulacros-2026-12-05.pdf":"83e02309d955a257","tests/pdf/test-sial-parte-especial-2026-12-05.pdf":"393fd87e3fdfe090","tests/pdf/test-sial-parte-general-2026-12-05.pdf":"ff2708aefed384c1","tests/pdf/test-sial-simulacros-2026-12-05.pdf":"75bc64c53b274542","tests/practica/index.html":"31956316f71ca545","tests/practica.js":"ee205ad840a0b96a","tests/progreso.js":"79987cbc38eb5028","tests/qr.js":"aaf56a38a1937e90","tests/seal/index.html":"ca6cea9c55077516","tests/sial/index.html":"f3008796bc004861","tests/tests.css":"5419e1eb0a49c9b9"};
+const HUELLAS = {"404.html":"8768d6d06e0f4986","app.webmanifest":"5d30c05e8bb27c22","aviso-legal/index.html":"2ac3e8879a2dec94","documentos/extremos-adicionales-en-la-fiscalizacion-limitada-previa-2026-12-11.pdf":"a5dfeaf0e1c10480","documentos/index.html":"6ad2e264385198ff","estilos/app.js":"9d234004833b29b6","estilos/estilo.css":"63f3f6bf9b178552","favicon.svg":"15f62d01f57bb242","img/2026-11-10-novedades-1080.webp":"390e408c0a6b2fce","img/2026-11-10-novedades-720.webp":"1a59f41ab67b0f36","img/2026-11-10-novedades-og.jpg":"67ca40b2cb78edb9","img/2026-11-17-doctrinal-1080.webp":"c302b9ccd0e74da6","img/2026-11-17-doctrinal-720.webp":"64cee8729ef1e448","img/2026-11-17-doctrinal-og.jpg":"ecbb2a9c4a1a5555","img/2026-12-01-supremo-1080.webp":"c13c048bff0c33df","img/2026-12-01-supremo-720.webp":"ed8b903257175b2d","img/2026-12-01-supremo-og.jpg":"09b5d49b7e6c6a5c","img/2026-12-11-tribunal-cuentas-1080.webp":"3d8643782d368925","img/2026-12-11-tribunal-cuentas-720.webp":"782d392c82d48a31","img/2026-12-11-tribunal-cuentas-og.jpg":"72dcf8cd99b96ff8","img/icono-180.png":"d85ae78bf338e76d","img/icono-192.png":"4ec90215025eff61","img/icono-512-maskable.png":"6dc190c96f0ec903","img/icono-512.png":"0bfe126f1db21d72","img/ilustracion-documentos-1440.webp":"6cc62c85f0b488db","img/ilustracion-documentos-720.webp":"0be3ace57caede25","img/ilustracion-error-360.webp":"1a8dd10720d24e76","img/ilustracion-error-720.webp":"c5ceb46071670583","img/ilustracion-materias-360.webp":"9eafb4de4744e704","img/ilustracion-materias-720.webp":"e445e2dadae26d96","img/ilustracion-portada-1440.webp":"a71983718e59c34f","img/ilustracion-portada-720.webp":"8a203d8670ea277e","img/ilustracion-portada43-1440.webp":"33162a80ee170ca5","img/ilustracion-portada43-720.webp":"51c0eb991c29a3b3","img/ilustracion-publicaciones-1440.webp":"8a56fdef8ee722c6","img/ilustracion-publicaciones-720.webp":"25315f4b15d928bc","img/ilustracion-temario-1440.webp":"6033a93558867bc7","img/ilustracion-temario-720.webp":"635da2307aee6f8a","img/ilustracion-temario-banda-1440.webp":"aa9ef09cddb7aebd","img/ilustracion-temario-banda-720.webp":"e194a62414c05c2f","img/ilustracion-tests-480.webp":"ab519224415c1d95","img/ilustracion-tests-720.webp":"aca3566dd9001c55","img/ilustracion-tests-banda-1314.webp":"f1f76145fdd4cb71","img/ilustracion-tests-banda-720.webp":"e210a8d616a4a383","img/tarjeta-inicio.jpg":"9e3237b416237549","img/tarjeta-sobre-mi.jpg":"c2a1205f02d53e83","img/tarjeta-temario-01-ital.jpg":"82f993ff07fb0fe5","img/tarjeta-temario-01-seal.jpg":"e4d43a766acd1896","img/tarjeta-temario-01-sial.jpg":"d133d17281ff6f7d","img/tarjeta-temario-02-ital.jpg":"86d6dc5178018d99","img/tarjeta-temario-02-seal.jpg":"451b5ae3b35d85b7","img/tarjeta-temario-02-sial.jpg":"dec2e74c313d98d9","img/tarjeta-temario-03-ital.jpg":"70aef175a6265e61","img/tarjeta-temario-03-seal.jpg":"95c54c1866ed2184","img/tarjeta-temario-03-sial.jpg":"b06e6519c38c76ac","img/tarjeta-temario.jpg":"2f1f64e57f2d17e2","img/tarjeta-tests-ital.jpg":"8a9e77058fe37370","img/tarjeta-tests-seal.jpg":"641960e5ded37e70","img/tarjeta-tests-sial.jpg":"04cc0967739adeac","img/tarjeta-tests.jpg":"606ccc21e8f4bb1d","img/web-retrato-240.webp":"2c7dacf8b01bf486","img/web-retrato-480.webp":"3ad01d9dbca8a0f1","index.html":"325e6e7bf297f6f6","privacidad/index.html":"60385b7df08a4f34","publicaciones/2026-11-10-novedades/index.html":"7a32d552dc144180","publicaciones/2026-11-17-doctrinal/index.html":"f7451018a6a53369","publicaciones/2026-12-01-supremo/index.html":"07eca616e0706700","publicaciones/2026-12-11-tribunal-cuentas/index.html":"8a72061d406fbad2","publicaciones/index.html":"869b50a73ce23dc5","sin-conexion.html":"bde7b590213d3c9f","sobre-mi/index.html":"5caacd167487c839","temario/01-estado-y-poderes/index.html":"f0bc0ab5c47867bc","temario/01-estado-y-poderes/ital/index.html":"876575a9994f714b","temario/01-estado-y-poderes/seal/index.html":"0e525ef93db213aa","temario/01-estado-y-poderes/sial/index.html":"a75a24b5a5993063","temario/01-estado-y-poderes/temario-01-estado-y-poderes-ital-2026-12-14.pdf":"20d319583d7c5f38","temario/01-estado-y-poderes/temario-01-estado-y-poderes-seal-2026-12-14.pdf":"ce92c5ae846c31f7","temario/01-estado-y-poderes/temario-01-estado-y-poderes-sial-2026-12-14.pdf":"bab66ce955bf90cb","temario/02-la-administracion-y-sus-marcos/index.html":"4b59eccc673f0fb3","temario/02-la-administracion-y-sus-marcos/ital/index.html":"fc9c6ee98fea9a1f","temario/02-la-administracion-y-sus-marcos/seal/index.html":"e47be9c008aa5a6a","temario/02-la-administracion-y-sus-marcos/sial/index.html":"ead3a21972ef1e86","temario/02-la-administracion-y-sus-marcos/temario-02-la-administracion-y-sus-marcos-ital-2026-12-14.pdf":"3d07e5f6eb32fb17","temario/02-la-administracion-y-sus-marcos/temario-02-la-administracion-y-sus-marcos-seal-2026-12-14.pdf":"0ec3c26be67e4678","temario/02-la-administracion-y-sus-marcos/temario-02-la-administracion-y-sus-marcos-sial-2026-12-14.pdf":"ef298226b6627254","temario/03-el-acto-y-el-procedimiento/index.html":"a1a6296d6d98eb4c","temario/03-el-acto-y-el-procedimiento/ital/index.html":"487b7b73ecedaf48","temario/03-el-acto-y-el-procedimiento/seal/index.html":"89cd20d1f66155c5","temario/03-el-acto-y-el-procedimiento/sial/index.html":"98deb9a976d49308","temario/03-el-acto-y-el-procedimiento/temario-03-el-acto-y-el-procedimiento-ital-2026-12-21.pdf":"03504cf440ebfbb3","temario/03-el-acto-y-el-procedimiento/temario-03-el-acto-y-el-procedimiento-seal-2026-12-21.pdf":"d699041b3c0d2411","temario/03-el-acto-y-el-procedimiento/temario-03-el-acto-y-el-procedimiento-sial-2026-12-21.pdf":"1e0d9847e6daf0cc","temario/index.html":"92334523bbfc9f5a","temas/index.html":"98c397f252873b9f","tests/datos/ital-especial.json":"94c0756fbca3bbd7","tests/datos/ital-general.json":"94094666d8c93a51","tests/datos/ital-simulacros.json":"1e5260a78e48fe84","tests/datos/seal-especial.json":"f7a5fdf5c5fcebcd","tests/datos/seal-general.json":"f03c042648ebf3f7","tests/datos/seal-simulacros.json":"f75510ac21721fd8","tests/datos/sial-especial.json":"22ec9a63bfd7ec0b","tests/datos/sial-general.json":"5b8530ab283cf88d","tests/datos/sial-simulacros.json":"64f83aa11e7021e2","tests/importar/index.html":"e3ddbe08e5682372","tests/importar.js":"50ab2a43b1b6a1da","tests/index.html":"fd588de6ecd02a95","tests/indice.js":"bb26fa3200dbdba4","tests/ital/index.html":"43aa9e341f9e49d4","tests/pdf/test-ital-parte-especial-2026-12-05.pdf":"608599b1d5885d78","tests/pdf/test-ital-parte-general-2026-12-05.pdf":"cb512a17858c513b","tests/pdf/test-ital-simulacros-2026-12-05.pdf":"1da6154de64137f2","tests/pdf/test-seal-parte-general-2026-12-05.pdf":"201c03b939926425","tests/pdf/test-seal-simulacros-2026-12-05.pdf":"83e02309d955a257","tests/pdf/test-sial-parte-especial-2026-12-05.pdf":"393fd87e3fdfe090","tests/pdf/test-sial-parte-general-2026-12-05.pdf":"ff2708aefed384c1","tests/pdf/test-sial-simulacros-2026-12-05.pdf":"75bc64c53b274542","tests/practica/index.html":"31956316f71ca545","tests/practica.js":"ee205ad840a0b96a","tests/progreso.js":"79987cbc38eb5028","tests/qr.js":"aaf56a38a1937e90","tests/seal/index.html":"865982fb512dd2ec","tests/sial/index.html":"b7635374134efc69","tests/tests.css":"5419e1eb0a49c9b9"};
 
 const CACHE = 'intervencionlocal';
 const NUEVA = CACHE + '-nueva';   // lo básico de una versión nueva, aparte, hasta que ha llegado entero
@@ -81,6 +83,24 @@ function sucesor(f) {
    quita sin más: la renovación lo cambia por la edición vigente, y si esa descarga falla, se queda hasta la próxima. */
 function retirada(f) {
   return f !== null && !enLaWeb(f) && !sucesor(f);
+}
+
+/* Una dirección que lleva la fecha al final del nombre (…/temario-01-…-ital-2026-12-14.pdf), partida en lo de antes
+   de la fecha, la fecha y la extensión; si no la lleva, null. */
+function conFecha(url) {
+  return /^(.*-)(\d{4}-\d{2}-\d{2})(\.[A-Za-z0-9]+)$/.exec(clave(url));
+}
+
+/* Las otras ediciones guardadas de un PDF: las de la copia con la misma dirección y otra fecha en el nombre (las de
+   su bloque y su subescala, nunca las de otro PDF), separadas en anteriores y posteriores a la suya. */
+async function otrasEdiciones(cache, url) {
+  const m = conFecha(url), out = { anteriores: [], posteriores: [] };
+  if (!m || !/^\.pdf$/i.test(m[3])) { return out; }
+  for (const req of await cache.keys()) {
+    const o = conFecha(req.url);
+    if (o && o[1] === m[1] && o[3] === m[3] && o[2] !== m[2]) { (o[2] < m[2] ? out.anteriores : out.posteriores).push(req.url); }
+  }
+  return out;
 }
 
 function hex(buf) {
@@ -175,7 +195,8 @@ self.addEventListener('install', function (ev) {
     const abiertas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     await Promise.all(abiertas.map(function (c) { return fichero(c.url) ? alDia(cache, c.url, false) : null; }));
     // Lo que se guardó antes y ha cambiado: como mucho medio minuto aquí; lo que falte, al abrirlo con conexión
-    // (lo que ha cambiado se guarda de nuevo; lo retirado, que la web da por no encontrado, se quita).
+    // (lo que ha cambiado se guarda de nuevo; la edición nueva de un PDF guardado, en lugar de la vieja; lo retirado,
+    // que la web da por no encontrado, se quita).
     await Promise.race([renueva(cache), espera(30000)]);
     await self.skipWaiting();
   })());
@@ -256,13 +277,21 @@ async function olvida(url) {
   }
 }
 
-/* Lo que llega con conexión se guarda. Un PDF, solo si ya estaba guardado (se guarda con su botón). */
+/* Lo que llega con conexión se guarda. Un PDF, solo si el lector lo guardó con su botón: ese mismo, o una edición
+   anterior suya, que entonces se cambia por la que llega (la vieja se quita después de guardar la nueva, y si la
+   nueva no se puede guardar, la vieja se queda). Nunca una edición anterior en lugar de una posterior ya guardada. */
 async function apunta(res, url) {
   try {
     const cache = await laCopia();
     if (!cache) { return; }
-    if (/\.pdf$/i.test(new URL(url).pathname) && !(await cache.match(clave(url)))) { return; }
+    let viejas = [];
+    if (/\.pdf$/i.test(new URL(url).pathname)) {
+      const otras = await otrasEdiciones(cache, url);
+      if (!(await cache.match(clave(url))) && (!otras.anteriores.length || otras.posteriores.length)) { return; }
+      viejas = otras.anteriores;
+    }
     await guarda(cache, url, res);
+    for (const v of viejas) { await cache.delete(v); }
   } catch (e) {
     // Sin sitio para guardar: la página ya se ha servido, y la copia se queda como estaba.
   }
@@ -291,9 +320,10 @@ async function guardadaDe(req, pagina, motivo) {
   return pagina && (res.headers.get('Content-Type') || '').indexOf('text/html') === 0 ? marca(res, motivo) : res;
 }
 
-/* Sin conexión: la copia guardada; si no está y es una página, la página «sin conexión»; si no, un fallo. */
+/* Sin conexión: la copia guardada; si no está y es un PDF, otra edición suya guardada (la que guardó el lector, hasta
+   que llegue la nueva); si no, y es una página, la página «sin conexión»; si no, un fallo. */
 async function copia(req, pagina) {
-  const res = await guardadaDe(req, pagina, '');
+  const res = (await guardadaDe(req, pagina, '')) || (await otraEdicion(req));
   if (res) { return res; }
   const cache = pagina ? await laCopia() : null;
   if (cache) {
@@ -301,6 +331,16 @@ async function copia(req, pagina) {
     if (aviso) { return aviso; }
   }
   return Response.error();
+}
+
+/* Otra edición guardada del PDF que se pide, o null: de las de su mismo nombre con otra fecha, la más reciente. Puede
+   llevar algo que la nueva corrige: es la que guardó el lector, y solo se da sin conexión. */
+async function otraEdicion(req) {
+  const cache = await laCopia();
+  if (!cache) { return null; }
+  const otras = await otrasEdiciones(cache, req.url);
+  const todas = otras.anteriores.concat(otras.posteriores).sort();
+  return todas.length ? ((await cache.match(todas[todas.length - 1])) || null) : null;
 }
 
 /* La página guardada, con la fecha de la copia en <html data-copia="…"> para que el script común lo diga, y, si la

@@ -264,6 +264,9 @@ main:not(.ancho) .marco>.cab-pag{max-width:none}
 .cab-pag{padding-block:2rem .5rem;margin-bottom:1.25rem}
 .cab-pag>*:not(.cab-img),.cab-txt>*{max-width:var(--lectura)}
 .cab-pag h1{font-size:var(--h-pagina);margin:.5rem 0 .85rem}
+/* El segundo renglón del titular, pequeño y en el gris del texto secundario: la subescala en las páginas del temario
+   (desde el 14/12/2026). Su separador va oculto (.oculto): sin la hoja, o al oído, «Título · Subescala» */
+.cab-pag h1 .cab-sub{display:block;margin-top:.55rem;font-size:var(--t-l);line-height:1.3;letter-spacing:0;color:var(--gris)}
 .cab-pag .entradilla{font-size:var(--t-l);line-height:1.5;margin:0}
 .cab-pag .entradilla+p{margin-top:.75rem}
 .cab-meta{color:var(--gris);font-size:var(--t-m);margin:.75rem 0 0}
