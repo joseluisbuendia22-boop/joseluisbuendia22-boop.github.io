@@ -381,7 +381,7 @@ main:not(.ancho) .marco>.cab-pag{max-width:none}
 .punto{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.25rem .75rem;margin-top:2.75rem;scroll-margin-top:1rem}
 @media (min-width:44rem){.punto{grid-template-columns:2.75rem minmax(0,1fr)}}
 .punto-n{align-self:start;font-size:2.75rem;line-height:.95;color:var(--acento);text-decoration:none;text-align:right;
-  font-variant-numeric:lining-nums tabular-nums}
+  font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .punto-n:hover{color:var(--tinta)}
 .punto:target{background:var(--resalte);box-shadow:0 0 0 .75rem var(--resalte)}
 .punto-cuerpo{min-width:0}
@@ -399,6 +399,8 @@ main:not(.ancho) .marco>.cab-pag{max-width:none}
   .punto:has(>.punto-cuerpo>.punto-cat:first-child) .punto-cuerpo{display:contents}
   .punto:has(>.punto-cuerpo>.punto-cat:first-child) .punto-cat{grid-column:2;grid-row:1;margin:0}
   .punto:has(>.punto-cuerpo>.punto-cat:first-child) .punto-cuerpo>:not(.punto-cat){grid-column:1/-1;min-width:0}
+  /* Cada trozo de la categoría («Sentencia 70/2026, de 19/10») va entero mientras quepa en su renglón; si no cabe, se parte */
+  .punto-cat :is(.nw,.firmeza){display:inline-block;white-space:normal}
   .punto :is(h2,h3){font-size:1.35rem}
 }
 
@@ -423,6 +425,54 @@ main:not(.ancho) .marco>.cab-pag{max-width:none}
   font-variant-numeric:lining-nums tabular-nums}
 
 .nota{color:var(--gris);font-size:var(--t-m);margin-top:1.5rem}
+
+/* Un recopilatorio (web.txt): lo imprescindible, el índice por función, desplegable y sin script, las materias dentro de
+   cada sección, titulares de punto más pequeños, qué hacer y para quién */
+.materia{font-size:1.45rem;color:var(--acento);margin-top:2.5rem;scroll-margin-top:1rem}
+.cuerpo>h2+.materia{margin-top:1.4rem}
+.punto h4{font-family:var(--serifa);font-weight:400;font-size:1.3rem;line-height:1.28;letter-spacing:-.005em;margin:0;text-wrap:balance}
+/* La columna del número da para tres cifras: en un recopilatorio puede haber más de cien puntos */
+.materia~.punto{grid-template-columns:minmax(3.4rem,max-content) minmax(0,1fr);margin-top:2.1rem}
+.materia~.punto .punto-n{font-size:2rem;line-height:1.05}
+.punto-hacer{border-left:1px solid var(--acento);padding-left:.9rem;margin-block:.7rem 0}
+.punto-hacer strong{font-weight:400;font-style:italic}
+.punto-para{font-size:var(--t-s);line-height:1.4;color:var(--acento);margin:.6rem 0 0}
+.fuente h5{font-weight:400}
+.indice-materias a{padding-block:.3rem}
+.indice-materias ul{list-style:none;margin:0 0 .35rem;padding:0 0 0 2.3rem}
+.indice-materias ul a{display:block;font-size:var(--t-m);line-height:1.35;padding-block:.18rem;color:var(--gris)}
+.indice-materias ul a:hover{color:var(--acento);text-decoration:underline;text-decoration-color:var(--acento)}
+.imprescindible,.vence,.por-funcion{margin-top:2rem}
+.documento+.cuerpo:has(>.imprescindible){margin-top:1.75rem}
+:is(.imprescindible,.vence,.por-funcion) .rotulo{margin-top:0;scroll-margin-top:1rem}
+.imprescindible .titulares{margin:.5rem 0 0}
+.por-funcion details{border-bottom:1px solid var(--linea)}
+.por-funcion summary{cursor:pointer;font-size:1.15rem;padding-block:.65rem}
+.por-funcion summary:hover{color:var(--acento)}
+.por-funcion .cuenta{color:var(--acento);font-size:var(--t-m);font-variant-numeric:lining-nums;margin-left:.35em}
+.titulares{list-style:none;margin:0 0 .9rem;padding:0}
+.titulares a{display:grid;grid-template-columns:1.9rem 1fr;gap:.55rem;padding-block:.4rem;color:var(--tinta);text-decoration:none;line-height:1.4}
+.titulares a:hover span:last-child{color:var(--acento);text-decoration:underline;text-decoration-color:var(--acento)}
+.titulares .n{text-align:right;color:var(--acento);font-variant-numeric:lining-nums tabular-nums}
+.mapa{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:var(--t-m);line-height:1.42}
+.mapa caption{text-align:left;font-family:var(--serifa);font-size:1.25rem;line-height:1.3;color:var(--tinta);padding-bottom:.55rem}
+.mapa :is(th,td){text-align:left;vertical-align:top;font-weight:400;padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--linea)}
+.mapa thead th{font-size:var(--t-s);color:var(--gris);border-bottom-color:var(--acento);padding-block:.3rem}
+.mapa tbody th{width:34%;color:var(--tinta)}
+.mapa :is(th,td):last-child{padding-right:0;text-align:right;white-space:nowrap}
+.mapa-n a{display:inline-block;padding:.05rem .3rem;font-variant-numeric:lining-nums tabular-nums}
+.vence .mapa{margin-top:.35rem}
+.vence .mapa tbody th{width:28%;color:var(--acento)}
+.mapa-nota{color:var(--gris);font-size:var(--t-m);margin:.8rem 0 0}
+@media (max-width:43.99rem){
+  .materia{font-size:1.3rem}
+  .mapa :is(th,td){padding-right:.6rem}
+  .mapa :is(th,td):last-child{white-space:normal;width:22%}
+  .mapa tbody th .nw{white-space:normal}
+  .mapa-n a{padding:.2rem .3rem}
+  .punto h4{font-size:1.2rem}
+  .indice-materias ul a,.titulares a{padding-block:.55rem}
+}
 .documento{border:1px solid var(--linea);border-top-color:var(--acento);background:var(--papel);padding:1rem 1.1rem;margin-top:1.75rem}
 .documento h2{font-size:var(--h-seccion)}
 .documento p{margin:.35rem 0 .8rem;color:var(--gris);font-size:var(--t-m)}
@@ -443,6 +493,10 @@ main:not(.ancho) .marco>.cab-pag{max-width:none}
 .apuntes{list-style:none;margin:.5rem 0 0;padding:0}
 .apuntes li{display:grid;gap:.15rem;padding-block:.75rem;border-top:1px solid var(--linea)}
 .apuntes li:first-child{border-top:0}
+.apuntes ul{list-style:none;margin:0;padding:0}
+.apuntes ul li{padding-block:.6rem}
+.apuntes ul li:first-child{padding-top:.1rem}
+.apuntes ul li:last-child{padding-bottom:0}
 .apuntes a{color:var(--tinta)}
 .apuntes small{display:block;color:var(--gris);font-size:var(--t-m);line-height:1.35}
 
@@ -527,7 +581,7 @@ main:not(.ancho) .marco>.cab-pag{max-width:none}
   body{background:#fff;color:#1F1B16;font-size:10.5pt}
   a{color:#1F1B16}
   .autor img,.heroe-img,.heroe-botones,.pie nav,.cab-img{display:none}
-  .navegacion,.saltar,.aviso-vista,.aviso-copia,.indice,.boton,.pie-post,.programa,.estado,.sigue{display:none}
+  .navegacion,.saltar,.aviso-vista,.aviso-copia,.indice,.boton,.pie-post,.programa,.estado,.sigue,.por-funcion{display:none}
   main{padding-block:0}
   .marco,main:not(.ancho) .marco{max-width:none;padding-inline:0}
   main:not(.ancho) .marco>*,.cab-pag>*:not(.cab-img),.cab-txt>*,.sigue{max-width:none}
@@ -548,7 +602,7 @@ main:not(.ancho) .marco>.cab-pag{max-width:none}
   .post-rejilla{display:block;max-width:none}
   .fuente a[href^="http"]::after,.punto a[href^="http"]::after{content:" " attr(href);display:block;font-size:8.5pt;color:#444;word-break:break-all;text-decoration:none}
   .fuente,.llevarse,.correccion,blockquote,.documento,.tp,.ts,.destacada,.autor,.t-subescalas>li,.t-temas li,.cab-pag{break-inside:avoid}
-  h1,h2,h3,.punto-cat,.rotulo-sub{break-after:avoid}
+  h1,h2,h3,.punto-cat,.rotulo-sub,.punto h4{break-after:avoid}
   /* En papel no hay retrato: el texto del autor ocupa todo el ancho */
   .autor{display:block}
   /* La destacada, con el cartel pequeño y sin placa, para que quepa en la primera hoja bajo el titular */
